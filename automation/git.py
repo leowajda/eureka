@@ -24,16 +24,6 @@ def run_git(*args: str, cwd: Path | None = None) -> str:
     return completed.stdout.strip()
 
 
-def tracked_files(path_prefix: str | None = None) -> tuple[str, ...]:
-    command = ["ls-files"]
-    if path_prefix:
-        command.extend(["--", path_prefix])
-    output = run_git(*command)
-    if not output:
-        return ()
-    return tuple(normalize_path(line) for line in output.splitlines() if line.strip())
-
-
 def diff_files(
     *,
     base_revision: str,

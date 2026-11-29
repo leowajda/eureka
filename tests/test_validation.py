@@ -22,7 +22,7 @@ def test_validate_commit_subject_rejects_wrong_solution_branch_slug() -> None:
 
 
 def test_validate_commit_subject_accepts_conventional_commit() -> None:
-    validate_commit_subject("ci(catalog): sync generated problem catalog")
+    validate_commit_subject("ci(actions): bump checkout action")
 
 
 def test_validate_commit_subject_rejects_invalid_commit() -> None:

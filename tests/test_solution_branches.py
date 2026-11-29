@@ -22,8 +22,6 @@ def test_parse_solution_branch_name_rejects_invalid_branch() -> None:
 def test_collect_solution_branch_changes_validates_slug(monkeypatch) -> None:
     target = LanguageTarget(
         language="python",
-        label="Python",
-        code_language="python",
         path_prefix="python",
         path_glob="python/src/**/*.py",
     )
@@ -66,8 +64,6 @@ def test_collect_solution_branch_changes_validates_slug(monkeypatch) -> None:
 def test_collect_solution_branch_changes_tracks_deleted_files(monkeypatch) -> None:
     target = LanguageTarget(
         language="python",
-        label="Python",
-        code_language="python",
         path_prefix="python",
         path_glob="python/src/**/*.py",
     )

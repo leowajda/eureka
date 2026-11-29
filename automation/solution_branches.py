@@ -3,11 +3,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from automation.catalog import collect_solution_records_for_files
 from automation.commits import parse_solution_subject
 from automation.errors import AutomationError
-from automation.git import commit_subjects, diff_files
-from automation.models import LanguageTarget
+from automation.git import commit_subjects, diff_files, latest_solution_subject
+from automation.models import LanguageTarget, SolutionCommit
 from automation.utils import extract_approach, is_solution_candidate_path, normalize_path
 
 ACTION_ADD = "add"
@@ -122,6 +121,53 @@ def collect_solution_branch_changes(
                 change.file_path,
             ),
         )
+    )
+
+
+def collect_solution_records_for_files(
+    *,
+    file_paths: tuple[str, ...],
+    target: LanguageTarget,
+) -> tuple[SolutionCommit, ...]:
+    records = (_build_solution_record(file_path=file_path, target=target) for file_path in file_paths)
+    return tuple(
+        sorted(
+            (record for record in records if record is not None),
+            key=lambda solution: (solution.slug, solution.language, solution.approach, solution.file_path),
+        )
+    )
+
+
+def _build_solution_record(
+    *,
+    file_path: str,
+    target: LanguageTarget,
+) -> SolutionCommit | None:
+    if not target.matches(file_path) or not is_solution_candidate_path(file_path):
+        return None
+
+    approach = extract_approach(file_path)
+    if approach is None:
+        return None
+
+    subject = latest_solution_subject(file_path)
+    if subject is None:
+        raise AutomationError(
+            f"Source file '{file_path}' lives under a solution path but has no solution commit in history."
+        )
+
+    parsed = parse_solution_subject(subject)
+    if parsed.approach != approach:
+        raise AutomationError(
+            f"File '{file_path}' uses approach '{approach}' but its latest solution commit declares "
+            f"'{parsed.approach}'."
+        )
+
+    return SolutionCommit(
+        file_path=file_path,
+        language=target.language,
+        approach=approach,
+        slug=parsed.slug,
     )
 
 
