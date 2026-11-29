@@ -8,15 +8,8 @@ import httpx
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from automation.errors import AutomationError
-from automation.models import ProblemMetadata
 
 GRAPHQL_URL: Final = "https://leetcode.com/graphql"
-QUESTION_QUERY: Final[dict[str, str]] = {
-    "query": (
-        "query questionData($titleSlug: String!) { "
-        "question(titleSlug: $titleSlug) { title titleSlug difficulty topicTags { name } } }"
-    )
-}
 PULL_REQUEST_QUERY: Final[dict[str, str]] = {
     "query": (
         "query pullRequestQuestionData($titleSlug: String!) { "
@@ -53,19 +46,6 @@ class PullRequestProblemMetadata:
         return f"https://leetcode.com/problems/{self.slug}"
 
 
-def fetch_problem_metadata_map(
-    slugs: Iterable[str],
-    session_token: str | None,
-) -> dict[str, ProblemMetadata]:
-    requested_slugs = tuple(sorted(set(slugs)))
-    if not requested_slugs:
-        return {}
-
-    with httpx.Client(timeout=30.0) as client:
-        leetcode = LeetCodeClient(client=client, session_token=session_token)
-        return {slug: leetcode.fetch_problem_metadata(slug) for slug in requested_slugs}
-
-
 def fetch_pull_request_metadata_map(
     slugs: Iterable[str],
     session_token: str | None,
@@ -83,32 +63,6 @@ class LeetCodeClient:
     def __init__(self, *, client: httpx.Client, session_token: str | None) -> None:
         self._client = client
         self._session_token = session_token
-
-    @retry(
-        retry=retry_if_exception_type((httpx.HTTPError, AutomationError)),
-        wait=wait_exponential(multiplier=1, min=1, max=8),
-        stop=stop_after_attempt(3),
-        reraise=True,
-    )
-    def fetch_problem_metadata(self, slug: str) -> ProblemMetadata:
-        response = self._client.post(
-            GRAPHQL_URL,
-            json={**QUESTION_QUERY, "variables": {"titleSlug": slug}},
-            headers=self._headers(),
-        )
-        response.raise_for_status()
-
-        question = _extract_question(response.json(), slug)
-        returned_slug = question.get("titleSlug")
-        if returned_slug != slug:
-            raise AutomationError(f"LeetCode returned slug '{returned_slug}' while fetching '{slug}'.")
-
-        return ProblemMetadata(
-            slug=slug,
-            name=str(question["title"]).strip(),
-            difficulty=str(question["difficulty"]).strip(),
-            categories=_extract_categories(question),
-        )
 
     @retry(
         retry=retry_if_exception_type((httpx.HTTPError, AutomationError)),
