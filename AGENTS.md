@@ -1,18 +1,43 @@
-# Eureka
+# Agent guide
 
-## Architecture
+LeetCode solutions in four languages. A push to a branch `solution/<slug>` opens and maintains its pull request.
 
-- `java/`, `scala/`, `python/`, `cpp/`: solution trees + per-language build files.
-- `automation/`: Python CLI used by CI/CD.
-- `.github/automation/targets.yml`: language registry.
-- `.github/automation/solution-actions.yml`: PR title action labels.
-- `solution-pr.yml`: opens and comments on pull requests for `solution/<slug>` branches.
-- `validate-repository.yml`: lint, tests, compile/build checks.
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+---
+treeView-beta
+    .github/
+        automation/ :::highlight ## Effect program that keeps the pull request of a solution branch correct; read its AGENTS.md
+        workflows/
+            checks.yml ## each push: commit messages, gate of the automation, lint of the workflows, build of each language
+            solution.yml ## each push to solution/**: runs the automation
+        commitlint.yml ## Conventional Commits and the type solution
+        dependabot.yml ## weekly: packages of the automation, GitHub Actions
+        zizmor.yml ## an action must have a pinned reference
+    cpp/ ## CMake; src/<topic>/<approach>/<Name>.cpp
+    java/ ## Gradle; src/main/java/<topic>/<approach>/<Name>.java
+    python/ ## src/<topic>/<approach>/<Name>.py
+    scala/ ## sbt; src/main/scala/<topic>/<approach>/<Name>.scala
+    .gitignore
+    AGENTS.md
+    CLAUDE.md ## link to AGENTS.md
+    LICENSE.md ## AGPL-3.0
+    README.md ## link to AGENTS.md
+```
 
-## Add A Language
+## Add a solution
 
-1. Add a new root folder with its own buildable source layout.
-2. Add one entry to `.github/automation/targets.yml`:
-   `language`, `path_prefix`, `path_glob`.
-3. Add validation/build steps to `.github/workflows/validate-repository.yml`.
-4. Keep solution files under the target path and commit them with `solution(...)`.
+1. Make the branch `solution/<slug>` from `master`. The slug is the last part of the LeetCode problem address.
+2. Add the file `<language root>/<topic>/<approach>/<Name>.<extension>`. The approach is `iterative` or `recursive`.
+3. Use the commit subject `solution(leetcode): <add|update|remove> <approach> '<LeetCode title>'`. Use one commit for each action and approach.
+4. Push the branch. The workflow `solution` sets the title, the body, the labels and the assignee of the pull request.
+5. If the workflow fails, read its error annotation. It gives the correction. `.github/automation/AGENTS.md` lists each failure.
+
+## Add a language
+
+1. Add a root folder with its build files.
+2. Add its layout to `SolutionFile` in `.github/automation/src/Solution.ts`.
+3. Add a build job to `.github/workflows/checks.yml`.
