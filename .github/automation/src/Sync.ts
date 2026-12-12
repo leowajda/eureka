@@ -1,4 +1,4 @@
-import { Cause, Config, Console, Effect, flow, Option, Schema, String as Str } from "effect"
+import { Boolean as Bool, Cause, Config, Console, Effect, flow, Option, Schema, String as Str } from "effect"
 
 import { GitHub } from "./GitHub.ts"
 import type { GitHubError } from "./GitHub.ts"
@@ -11,19 +11,17 @@ import type { InvalidCommits, NoSolution, NotSolutionBranch } from "./Solution.t
 type Failure =
   Config.ConfigError | GitHubError | InvalidCommits | LeetCodeError | NoSolution | NotSolutionBranch | UnknownProblem
 
-const settings = Config.all({
+const target = Config.all({
   base: Config.String("BASE_BRANCH").pipe(Config.withDefault("master")),
-  branch: Config.String("GITHUB_REF_NAME"),
-  dryRun: Config.Boolean("DRY_RUN").pipe(Config.withDefault(false)),
-  owner: Config.String("GITHUB_REPOSITORY_OWNER")
+  head: Config.String("GITHUB_REF_NAME")
 })
 
-const decide = Effect.fn("Sync.decide")(function* (
-  base: string,
-  head: string,
-  owner: string
-): Effect.fn.Return<Plan, Failure, GitHub | LeetCode> {
+const writes = Config.Boolean("DRY_RUN").pipe(Config.withDefault(false), Config.map(Bool.not))
+
+const decide = Effect.fn("Sync.decide")(function* (): Effect.fn.Return<Plan, Failure, GitHub | LeetCode> {
   const github = yield* GitHub
+  const owner = yield* Config.String("GITHUB_REPOSITORY_OWNER")
+  const { base, head } = yield* target
   const name = yield* slug(head)
   const [found, state] = yield* Effect.all([problem(name), github.branch(base, head)], { concurrency: 2 })
   const solution = yield* solve(found, state)
@@ -32,11 +30,10 @@ const decide = Effect.fn("Sync.decide")(function* (
 })
 
 const apply = Effect.fn("Sync.apply")(function* (
-  step: Plan,
-  base: string,
-  head: string
-): Effect.fn.Return<void, GitHubError, GitHub> {
+  step: Plan
+): Effect.fn.Return<void, Config.ConfigError | GitHubError, GitHub> {
   const github = yield* GitHub
+  const { base, head } = yield* target
   yield* Plan.match(step, {
     Open: ({ content: wanted }) =>
       github
@@ -50,12 +47,9 @@ const apply = Effect.fn("Sync.apply")(function* (
 const line = Schema.encodeEffect(Schema.fromJsonString(Plan))
 
 export const sync = Effect.fn("Sync.sync")(function* (): Effect.fn.Return<Plan, Failure, GitHub | LeetCode> {
-  const { base, branch, dryRun, owner } = yield* settings
-  const step = yield* decide(base, branch, owner)
+  const step = yield* decide()
   yield* line(step).pipe(Effect.orDie, Effect.flatMap(Console.log))
-  if (!dryRun) {
-    yield* apply(step, base, branch)
-  }
+  yield* apply(step).pipe(Effect.when(writes))
   return step
 })
 

@@ -15,7 +15,7 @@ treeView-beta
         Problem.ts ## a LeetCode problem: slug, title, difficulty, topics, related problems
         Solution.ts ## pure rules: solution file layouts, branch name, commit subject, action of a branch
         PullRequest.ts ## pure rules: wanted content, merge with the current content, plan (Open, Update, InSync)
-        GitHubReply.ts ## schemas of the GitHub replies and their mapping to the model
+        GitHubReply.ts ## schemas that decode the GitHub replies into the model
         GitHub.ts ## service: branch state, open pull request, open, update; GitHubError
         LeetCode.ts ## service: GraphQL query for a problem; UnknownProblem, LeetCodeError
         Sync.ts ## one run: read, decide, write; report writes the error annotation
@@ -91,6 +91,9 @@ A failed run leaves no wrong state: the next run makes the pull request correct.
 
 - **Imports:** `import { Effect } from "effect"`. Each `import type` on its own line. A relative import names the file with its extension: `./Problem.ts`.
 - **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`. No rule checks the return type of the generator: write it.
+- **Control flow:** no `if`, no early return, no flag parameter. Use `Effect.filterOrFail`, `Effect.fromOption`, `Effect.validate`, `Effect.when`, or `match` on an `Array`, an `Option` or a tagged union. A generator only puts effects in sequence.
+- **Replies:** a Schema decodes a reply directly into the model. No mapping function after the decode.
+- **Settings:** the function that needs a `Config` reads it. Do not pass it as a parameter.
 - **Return types:** on each function.
 - **Comments:** none in code. The name carries the meaning.
 - **Data:** a Schema for each value that enters or leaves the program, a brand for each identifier. No rule checks this.
