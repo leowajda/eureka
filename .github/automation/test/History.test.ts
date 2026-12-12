@@ -2,7 +2,7 @@ import { expect } from "bun:test"
 
 import { Array as Arr, Effect, Schema } from "effect"
 
-import { commit, CommitReply } from "../src/GitHubReply.ts"
+import { CommitReply } from "../src/GitHubReply.ts"
 import { Problem } from "../src/Problem.ts"
 import { solve } from "../src/Solution.ts"
 import history from "./fixtures/history.json"
@@ -13,10 +13,9 @@ const History = Schema.Array(Schema.Struct({ question: Problem, commit: CommitRe
 it.effect("the rules accept each real solution commit, except the three with a wrong approach", () =>
   Effect.gen(function* () {
     const entries = yield* Schema.decodeUnknownEffect(History)(history)
-    const [correct, wrong] = yield* Effect.partition(entries, (entry) => {
-      const state = commit(entry.commit)
-      return solve(entry.question, { changes: state.changes, commits: [state] })
-    })
+    const [correct, wrong] = yield* Effect.partition(entries, ({ commit, question }) =>
+      solve(question, { changes: commit.changes, commits: [commit] })
+    )
     expect(correct).toHaveLength(99)
     expect(Arr.map(wrong, (failure) => failure.message)).toEqual(
       Arr.map(
