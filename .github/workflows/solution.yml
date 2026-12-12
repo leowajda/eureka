@@ -1,0 +1,41 @@
+name: solution
+
+on:
+  push:
+    branches: ["solution/**"]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Write the plan to the log and change no data
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pull-request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    defaults:
+      run:
+        working-directory: .github/automation
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version-file: .github/automation/package.json
+      - run: bun ci
+      - run: bun start
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry-run == true }}
