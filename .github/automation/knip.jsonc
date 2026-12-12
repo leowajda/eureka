@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  // The program is not a library: an export that no file of the project uses is dead code.
+  "includeEntryExports": true,
+  // An option of knip that is no longer necessary is an error, so this file stays small.
+  "treatConfigHintsAsErrors": true,
+  // This is the name of the entry of the Effect rules in tsconfig.json. The package @effect/tsgo supplies it.
+  "ignoreDependencies": ["@effect/language-service"]
+}

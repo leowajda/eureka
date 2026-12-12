@@ -1,0 +1,1620 @@
+[
+  {
+    "question": {
+      "questionFrontendId": "26",
+      "title": "Remove Duplicates from Sorted Array",
+      "titleSlug": "remove-duplicates-from-sorted-array",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "dfc37b66690492e96b5a9a9d5e16805abe80cd0c",
+      "commit": { "message": "solution(leetcode): add iterative 'Remove Duplicates from Sorted Array'" },
+      "files": [{ "filename": "cpp/src/array/iterative/RemoveDuplicatesFromSortedArray.cpp", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1723",
+      "title": "Find Minimum Time to Finish All Jobs",
+      "titleSlug": "find-minimum-time-to-finish-all-jobs",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "a80cef9d7fe00c4c415cbd8ae02f71d0898fa9da",
+      "commit": { "message": "solution(leetcode): add iterative 'Find Minimum Time to Finish All Jobs'" },
+      "files": [{ "filename": "cpp/src/array/iterative/FindMinimumTimeToFinishAllJobs.cpp", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "852",
+      "title": "Peak Index in a Mountain Array",
+      "titleSlug": "peak-index-in-a-mountain-array",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "de99048640cf30b8e8281dc675d318bdd4f6ef50",
+      "commit": { "message": "solution(leetcode): add iterative 'Peak Index in a Mountain Array'" },
+      "files": [{ "filename": "cpp/src/array/iterative/PeakIndexInAMountainArray.cpp", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "153",
+      "title": "Find Minimum in Rotated Sorted Array",
+      "titleSlug": "find-minimum-in-rotated-sorted-array",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "29b30503ddc65a59c6832d1af414813e255d7ba6",
+      "commit": { "message": "solution(leetcode): add iterative 'Find Minimum in Rotated Sorted Array'" },
+      "files": [{ "filename": "cpp/src/array/iterative/FindMinimumInRotatedSortedArray.cpp", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1",
+      "title": "Two Sum",
+      "titleSlug": "two-sum",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "b320326882700d0b5f1c568eb019d0e1ea8900a0",
+      "commit": { "message": "solution(leetcode): update iterative 'Two Sum'" },
+      "files": [
+        { "filename": "cpp/src/array/iterative/TwoSum.cpp", "status": "modified" },
+        { "filename": "python/src/array/iterative/TwoSum.py", "status": "modified" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1",
+      "title": "Two Sum",
+      "titleSlug": "two-sum",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "3c66399e0fb1b39cd67d314b581f9e0786f4ccf2",
+      "commit": { "message": "solution(leetcode): update iterative 'Two Sum'" },
+      "files": [
+        { "filename": "cpp/src/array/iterative/TwoSum.cpp", "status": "modified" },
+        { "filename": "python/src/array/iterative/TwoSum.py", "status": "modified" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1",
+      "title": "Two Sum",
+      "titleSlug": "two-sum",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "18d1531ac0afb15b9e1f42ba8daca18fb8e31e1f",
+      "commit": { "message": "solution(leetcode): add iterative 'Two Sum'" },
+      "files": [{ "filename": "python/src/array/iterative/TwoSum.py", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1",
+      "title": "Two Sum",
+      "titleSlug": "two-sum",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c726eb0998617cb7d849bb8a71d9e4e5f85f070f",
+      "commit": { "message": "solution(leetcode): add iterative 'Two Sum'" },
+      "files": [{ "filename": "cpp/src/array/iterative/TwoSum.cpp", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1143",
+      "title": "Longest Common Subsequence",
+      "titleSlug": "longest-common-subsequence",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "afa8f5ed7aac66b34e1caa5c7d30a445b0d7122e",
+      "commit": { "message": "solution(leetcode): add recursive 'Longest Common Subsequence'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/LongestCommonSubsequence.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "486",
+      "title": "Predict the Winner",
+      "titleSlug": "predict-the-winner",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "b3be5c4dc0bac0944c354c624a8b8204fe0c395b",
+      "commit": { "message": "solution(leetcode): add recursive 'Predict the Winner'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/PredictTheWinner.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "486",
+      "title": "Predict the Winner",
+      "titleSlug": "predict-the-winner",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "e1ba8ff4494964d55d73b34c0aa27b1602f02d8e",
+      "commit": { "message": "solution(leetcode): add recursive 'Predict the Winner'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/PredictTheWinner.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "518",
+      "title": "Coin Change II",
+      "titleSlug": "coin-change-ii",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "a96f84b88ea624f7f6d0946b657a1af8ffd1d767",
+      "commit": { "message": "solution(leetcode): add recursive 'Coin Change II'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/CoinChangeII.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "322",
+      "title": "Coin Change",
+      "titleSlug": "coin-change",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "764668b091ccf258d2c5fe0077178cb8cfac1d59",
+      "commit": { "message": "solution(leetcode): add iterative 'Coin Change'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/CoinChange.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "583",
+      "title": "Delete Operation for Two Strings",
+      "titleSlug": "delete-operation-for-two-strings",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "ec61d2c9826491c280a19a23321d6d1ff34857dc",
+      "commit": { "message": "solution(leetcode): add iterative 'Delete Operation for Two Strings'" },
+      "files": [
+        { "filename": "java/src/main/java/string/iterative/DeleteOperationForTwoStrings.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "72",
+      "title": "Edit Distance",
+      "titleSlug": "edit-distance",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "d866423fc9da0a9fe60a9e7e528d7383e782bff2",
+      "commit": { "message": "solution(leetcode): add iterative 'Edit Distance'" },
+      "files": [{ "filename": "java/src/main/java/string/iterative/EditDistance.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1143",
+      "title": "Longest Common Subsequence",
+      "titleSlug": "longest-common-subsequence",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "d032b82a47b3f7a2ed0840fdfaeb5cd95c542837",
+      "commit": { "message": "solution(leetcode): add recursive 'Longest Common Subsequence'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/LongestCommonSubsequence.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1143",
+      "title": "Longest Common Subsequence",
+      "titleSlug": "longest-common-subsequence",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "4bfe417e0edd866b902ce0052c9e294daa47cc03",
+      "commit": { "message": "solution(leetcode): add recursive 'Longest Common Subsequence'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/LongestCommonSubsequence.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "312",
+      "title": "Burst Balloons",
+      "titleSlug": "burst-balloons",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c7528d26e4bd8b735c21600a4194e208f6f53b66",
+      "commit": { "message": "solution(leetcode): add recursive 'Burst Balloons'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/BurstBalloons.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "486",
+      "title": "Predict the Winner",
+      "titleSlug": "predict-the-winner",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "46788fa0007ab3264472ff76249591c2e7c3fe7d",
+      "commit": { "message": "solution(leetcode): add recursive 'Predict the Winner'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/PredictTheWinner.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "279",
+      "title": "Perfect Squares",
+      "titleSlug": "perfect-squares",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c9a00657a4a56dc592f93934974a9842053f4de6",
+      "commit": { "message": "solution(leetcode): add iterative 'Perfect Squares'" },
+      "files": [{ "filename": "java/src/main/java/math/iterative/PerfectSquares.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "368",
+      "title": "Largest Divisible Subset",
+      "titleSlug": "largest-divisible-subset",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "d0d991aad914bf9b84d1b3ec53c10a75ef8bc38c",
+      "commit": { "message": "solution(leetcode): add iterative 'Largest Divisible Subset'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/LargestDivisibleSubset.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "300",
+      "title": "Longest Increasing Subsequence",
+      "titleSlug": "longest-increasing-subsequence",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "2a7f8d82848d2bfed600880dff0ac9c4508dc533",
+      "commit": { "message": "solution(leetcode): add iterative 'Longest Increasing Subsequence'" },
+      "files": [
+        { "filename": "java/src/main/java/array/iterative/LongestIncreasingSubsequence.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "120",
+      "title": "Triangle",
+      "titleSlug": "triangle",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c47625e4ea3910252cf3866cd0c2758d1ced5f3a",
+      "commit": { "message": "solution(leetcode): add iterative 'Triangle'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/Triangle.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "64",
+      "title": "Minimum Path Sum",
+      "titleSlug": "minimum-path-sum",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "db1c557d74bab6215b990a50c559b49b7b4eb654",
+      "commit": { "message": "solution(leetcode): add iterative 'Minimum Path Sum'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/MinimumPathSum.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "221",
+      "title": "Maximal Square",
+      "titleSlug": "maximal-square",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "8b6ef2dc931b89248aede6c17a12d504adb3604c",
+      "commit": { "message": "solution(leetcode): add iterative 'Maximal Square'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/MaximalSquare.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "62",
+      "title": "Unique Paths",
+      "titleSlug": "unique-paths",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "3d6dff18e9d5b4a7cb2579bfd1ebf88db8d2e7ea",
+      "commit": { "message": "solution(leetcode): add iterative 'Unique Paths'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/UniquePaths.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "295",
+      "title": "Find Median from Data Stream",
+      "titleSlug": "find-median-from-data-stream",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "d22c48231c9148b93462d2299297cbf142be894c",
+      "commit": { "message": "solution(leetcode): add iterative 'Find Median from Data Stream'" },
+      "files": [{ "filename": "java/src/main/java/custom/iterative/FindMedianFromDataStream.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "264",
+      "title": "Ugly Number II",
+      "titleSlug": "ugly-number-ii",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c609894bafdcc2a9ac3edebfe5f39f921919d536",
+      "commit": { "message": "solution(leetcode): add iterative 'Ugly Number II'" },
+      "files": [{ "filename": "java/src/main/java/math/iterative/UglyNumberII.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "767",
+      "title": "Reorganize String",
+      "titleSlug": "reorganize-string",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c602c922fea2a0511273547d9e29c5e4c22d9390",
+      "commit": { "message": "solution(leetcode): add iterative 'Reorganize String'" },
+      "files": [{ "filename": "java/src/main/java/string/iterative/ReorganizeString.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "378",
+      "title": "Kth Smallest Element in a Sorted Matrix",
+      "titleSlug": "kth-smallest-element-in-a-sorted-matrix",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c912090bfa59092fe4309a219ceb0cd7fc87b406",
+      "commit": { "message": "solution(leetcode): add iterative 'Kth Smallest Element in a Sorted Matrix'" },
+      "files": [
+        { "filename": "java/src/main/java/array/iterative/KthSmallestElementInASortedMatrix.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "215",
+      "title": "Kth Largest Element in an Array",
+      "titleSlug": "kth-largest-element-in-an-array",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "84146c4616b317a8d4ce683686c09f7e12de9312",
+      "commit": { "message": "solution(leetcode): add iterative 'Kth Largest Element in an Array'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/KthLargestElementInAnArray.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "23",
+      "title": "Merge k Sorted Lists",
+      "titleSlug": "merge-k-sorted-lists",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "30756c3dbb581bb120366b63ae5fe784fb6ec114",
+      "commit": { "message": "solution(leetcode): add iterative 'Merge k Sorted Lists'" },
+      "files": [{ "filename": "java/src/main/java/linked_list/iterative/MergeKSortedLists.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "973",
+      "title": "K Closest Points to Origin",
+      "titleSlug": "k-closest-points-to-origin",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "e42ae575ffa0e07b574d8e1515be7eed82241015",
+      "commit": { "message": "solution(leetcode): add iterative 'K Closest Points to Origin'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/KClosestPointsToOrigin.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "207",
+      "title": "Course Schedule",
+      "titleSlug": "course-schedule",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "093ca32ec398f62179b75ff73051267c824d9249",
+      "commit": { "message": "solution(leetcode): add iterative 'Course Schedule'" },
+      "files": [{ "filename": "java/src/main/java/graph/iterative/CourseSchedule.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "773",
+      "title": "Sliding Puzzle",
+      "titleSlug": "sliding-puzzle",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "3764c12bd7f8d29b220ef98e8ac0add055b580f5",
+      "commit": { "message": "solution(leetcode): add iterative 'Sliding Puzzle'" },
+      "files": [{ "filename": "java/src/main/java/graph/iterative/SlidingPuzzle.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "127",
+      "title": "Word Ladder",
+      "titleSlug": "word-ladder",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c96f8dab65d0eef0bf3ebb1ea7a034b07754b456",
+      "commit": { "message": "solution(leetcode): add iterative 'Word Ladder'" },
+      "files": [{ "filename": "java/src/main/java/graph/iterative/WordLadder.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "752",
+      "title": "Open the Lock",
+      "titleSlug": "open-the-lock",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "a6cf1446a558d8c1ae94523f671cc81c1df85a57",
+      "commit": { "message": "solution(leetcode): add iterative 'Open the Lock'" },
+      "files": [{ "filename": "java/src/main/java/graph/iterative/OpenTheLock.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "200",
+      "title": "Number of Islands",
+      "titleSlug": "number-of-islands",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "91f40f01cedeb5553efbec4683286b4c9af408bc",
+      "commit": { "message": "solution(leetcode): add iterative 'Number of Islands'" },
+      "files": [{ "filename": "java/src/main/java/graph/iterative/NumberOfIslands.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "733",
+      "title": "Flood Fill",
+      "titleSlug": "flood-fill",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "7243039c7aa966a2f191abc10cd2e46ee314ca2c",
+      "commit": { "message": "solution(leetcode): add recursive 'Flood Fill'" },
+      "files": [{ "filename": "java/src/main/java/graph/recursive/FloodFill.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1971",
+      "title": "Find if Path Exists in Graph",
+      "titleSlug": "find-if-path-exists-in-graph",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "3d8310f6c90baa32ca51ad8cd4ebfe8c14f5e2a5",
+      "commit": { "message": "solution(leetcode): add iterative 'Find if Path Exists in Graph'" },
+      "files": [{ "filename": "java/src/main/java/graph/iterative/FindIfPathExistsInGraph.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "111",
+      "title": "Minimum Depth of Binary Tree",
+      "titleSlug": "minimum-depth-of-binary-tree",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "ca76d1bb919c0da0c5893b96b3d739c517af8019",
+      "commit": { "message": "solution(leetcode): add iterative 'Minimum Depth of Binary Tree'" },
+      "files": [{ "filename": "java/src/main/java/tree/iterative/MinimumDepthOfBinaryTree.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "199",
+      "title": "Binary Tree Right Side View",
+      "titleSlug": "binary-tree-right-side-view",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "e9b9c68f2c03fa93daa206c64c32401a4a7bfaef",
+      "commit": { "message": "solution(leetcode): add iterative 'Binary Tree Right Side View'" },
+      "files": [{ "filename": "java/src/main/java/tree/iterative/BinaryTreeRightSideView.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "103",
+      "title": "Binary Tree Zigzag Level Order Traversal",
+      "titleSlug": "binary-tree-zigzag-level-order-traversal",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "de0f734e3c0ae91a1007c86558626781675ceb0f",
+      "commit": { "message": "solution(leetcode): add iterative 'Binary Tree Zigzag Level Order Traversal'" },
+      "files": [
+        { "filename": "java/src/main/java/tree/iterative/BinaryTreeZigzagLevelOrderTraversal.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "102",
+      "title": "Binary Tree Level Order Traversal",
+      "titleSlug": "binary-tree-level-order-traversal",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "6bd210ea5ca99c976efbe2e059e451aee02eb9cf",
+      "commit": { "message": "solution(leetcode): add iterative 'Binary Tree Level Order Traversal'" },
+      "files": [
+        { "filename": "java/src/main/java/tree/iterative/BinaryTreeLevelOrderTraversal.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "78",
+      "title": "Subsets",
+      "titleSlug": "subsets",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "43d4e80fb8a3eecb8e5bb1d0d9f86ff4779c3ddb",
+      "commit": { "message": "solution(leetcode): add recursive 'Subsets'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/Subsets.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "39",
+      "title": "Combination Sum",
+      "titleSlug": "combination-sum",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "a6ff8f88b8f77bc910de6fbf875907a6aefd8e44",
+      "commit": { "message": "solution(leetcode): add recursive 'Combination Sum'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/CombinationSum.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "322",
+      "title": "Coin Change",
+      "titleSlug": "coin-change",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "1806ccc4dd5290f13bccbb5109ae1830bd32f672",
+      "commit": { "message": "solution(leetcode): add recursive 'Coin Change'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/CoinChange.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "91",
+      "title": "Decode Ways",
+      "titleSlug": "decode-ways",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "a2d2309a248c53327edaebf17f505ed11115285d",
+      "commit": { "message": "solution(leetcode): add recursive 'Decode Ways'" },
+      "files": [{ "filename": "java/src/main/java/string/recursive/DecodeWays.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "139",
+      "title": "Word Break",
+      "titleSlug": "word-break",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "694b80bacad2a200ce11b39d0c62a5bd379067b2",
+      "commit": { "message": "solution(leetcode): add recursive 'Word Break'" },
+      "files": [{ "filename": "java/src/main/java/string/recursive/WordBreak.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "46",
+      "title": "Permutations",
+      "titleSlug": "permutations",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "06ee77073e13f571d1cb27e69314f6a8e38c28bb",
+      "commit": { "message": "solution(leetcode): add recursive 'Permutations'" },
+      "files": [{ "filename": "java/src/main/java/array/recursive/Permutations.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "22",
+      "title": "Generate Parentheses",
+      "titleSlug": "generate-parentheses",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "36fa85c697f9fae13dea1cf548c92a19b7c887dd",
+      "commit": { "message": "solution(leetcode): add recursive 'Generate Parentheses'" },
+      "files": [{ "filename": "java/src/main/java/string/recursive/GenerateParentheses.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "131",
+      "title": "Palindrome Partitioning",
+      "titleSlug": "palindrome-partitioning",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "8cdf1e9a3d4ffee25b82a8e26836e23948ef8db7",
+      "commit": { "message": "solution(leetcode): add recursive 'Palindrome Partitioning'" },
+      "files": [{ "filename": "java/src/main/java/string/recursive/PalindromePartitioning.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "17",
+      "title": "Letter Combinations of a Phone Number",
+      "titleSlug": "letter-combinations-of-a-phone-number",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "96c15fe4f0f0b057a3743567ff466e4756ab2845",
+      "commit": { "message": "solution(leetcode): add recursive 'Letter Combinations of a Phone Number'" },
+      "files": [
+        { "filename": "java/src/main/java/string/recursive/LetterCombinationsOfAPhoneNumber.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "236",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "titleSlug": "lowest-common-ancestor-of-a-binary-tree",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "07f6c530b9b837444baf7f17b9aaece3cf35a5de",
+      "commit": { "message": "solution(leetcode): add recursive 'Lowest Common Ancestor of a Binary Tree'" },
+      "files": [
+        { "filename": "java/src/main/java/tree/recursive/LowestCommonAncestorOfABinaryTree.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "297",
+      "title": "Serialize and Deserialize Binary Tree",
+      "titleSlug": "serialize-and-deserialize-binary-tree",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "c118aabd5a4800abce905f81c0ff8ca4d9c6c2c1",
+      "commit": { "message": "solution(leetcode): add recursive 'Serialize and Deserialize Binary Tree'" },
+      "files": [
+        { "filename": "java/src/main/java/tree/recursive/SerializeAndDeserializeBinaryTree.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "235",
+      "title": "Lowest Common Ancestor of a Binary Search Tree",
+      "titleSlug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "986e0b04d62a08e8e560899af440237cc94a7f82",
+      "commit": { "message": "solution(leetcode): add recursive 'Lowest Common Ancestor of a Binary Search Tree'" },
+      "files": [
+        {
+          "filename": "java/src/main/java/tree/recursive/LowestCommonAncestorOfABinarySearchTree.java",
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "701",
+      "title": "Insert into a Binary Search Tree",
+      "titleSlug": "insert-into-a-binary-search-tree",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "d681d57209c5548ffcce963d35dca968ebbccaad",
+      "commit": { "message": "solution(leetcode): add recursive 'Insert into a Binary Search Tree'" },
+      "files": [{ "filename": "java/src/main/java/tree/recursive/InsertIntoABinarySearchTree.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "98",
+      "title": "Validate Binary Search Tree",
+      "titleSlug": "validate-binary-search-tree",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "2d7dc15e2fca14fe13a4911d8945ca193c548af3",
+      "commit": { "message": "solution(leetcode): add recursive 'Validate Binary Search Tree'" },
+      "files": [{ "filename": "java/src/main/java/tree/recursive/ValidateBinarySearchTree.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "105",
+      "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+      "titleSlug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "b5b04ed5700f5f19bfa2e345811b1f4b9ea2e82a",
+      "commit": {
+        "message": "solution(leetcode): add recursive 'Construct Binary Tree from Preorder and Inorder Traversal'"
+      },
+      "files": [
+        {
+          "filename": "java/src/main/java/tree/recursive/ConstructBinaryTreeFromPreorderAndInorderTraversal.java",
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "572",
+      "title": "Subtree of Another Tree",
+      "titleSlug": "subtree-of-another-tree",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "f56c3b7c3525072fec0ece16833f3da634da34c0",
+      "commit": { "message": "solution(leetcode): add recursive 'Subtree of Another Tree'" },
+      "files": [{ "filename": "java/src/main/java/tree/recursive/SubtreeOfAnotherTree.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "226",
+      "title": "Invert Binary Tree",
+      "titleSlug": "invert-binary-tree",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "3506fd736d5297c028a953c03c08e75ed00326c7",
+      "commit": { "message": "solution(leetcode): add recursive 'Invert Binary Tree'" },
+      "files": [{ "filename": "java/src/main/java/tree/recursive/InvertBinaryTree.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "110",
+      "title": "Balanced Binary Tree",
+      "titleSlug": "balanced-binary-tree",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "705639fb2dda3254647beaff30cb903294ea48de",
+      "commit": { "message": "solution(leetcode): add recursive 'Balanced Binary Tree'" },
+      "files": [{ "filename": "java/src/main/java/tree/recursive/BalancedBinaryTree.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "104",
+      "title": "Maximum Depth of Binary Tree",
+      "titleSlug": "maximum-depth-of-binary-tree",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "cc8e925cc6c175e42538d638cf38c001eb0cb37a",
+      "commit": { "message": "solution(leetcode): add recursive 'Maximum Depth of Binary Tree'" },
+      "files": [{ "filename": "java/src/main/java/tree/recursive/MaximumDepthOfBinaryTree.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "76",
+      "title": "Minimum Window Substring",
+      "titleSlug": "minimum-window-substring",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "53fe9d9c79615e666fab8788def1b9c5599cf44d",
+      "commit": { "message": "solution(leetcode): add iterative 'Minimum Window Substring'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/MinimumWindowSubstring.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1537",
+      "title": "Get the Maximum Score",
+      "titleSlug": "get-the-maximum-score",
+      "difficulty": "Hard",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "80891316e4da0ae6a26457ee411a7f7547e664a3",
+      "commit": { "message": "solution(leetcode): add iterative 'Get the Maximum Score'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/GetTheMaximumScore.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "141",
+      "title": "Linked List Cycle",
+      "titleSlug": "linked-list-cycle",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "4c2c20cb0facdaee82ed598fdb02f72a3db3ca75",
+      "commit": { "message": "solution(leetcode): add iterative 'Linked List Cycle'" },
+      "files": [{ "filename": "java/src/main/java/linked_list/iterative/LinkedListCycle.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "238",
+      "title": "Product of Array Except Self",
+      "titleSlug": "product-of-array-except-self",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "2f0348258bb57a82b39f3189bd016d48d268862b",
+      "commit": { "message": "solution(leetcode): add iterative 'Product of Array Except Self'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/ProductOfArrayExceptSelf.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "560",
+      "title": "Subarray Sum Equals K",
+      "titleSlug": "subarray-sum-equals-k",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "aefc29818fb01ee54d08d6e0369dfc55ce2902df",
+      "commit": { "message": "solution(leetcode): add iterative 'Subarray Sum Equals K'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/SubarraySumEqualsK.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "303",
+      "title": "Range Sum Query - Immutable",
+      "titleSlug": "range-sum-query-immutable",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "526516387dbc0b133596e2c04b4985eafad29b82",
+      "commit": { "message": "solution(leetcode): add iterative 'Range Sum Query - Immutable'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/RangeSumQueryImmutable.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "2260",
+      "title": "Minimum Consecutive Cards to Pick Up",
+      "titleSlug": "minimum-consecutive-cards-to-pick-up",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "ae80a01b1a8cca50e2481f9502660e100be7a122",
+      "commit": { "message": "solution(leetcode): add iterative 'Minimum Consecutive Cards to Pick Up'" },
+      "files": [
+        { "filename": "java/src/main/java/array/iterative/MinimumConsecutiveCardsToPickUp.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "876",
+      "title": "Middle of the Linked List",
+      "titleSlug": "middle-of-the-linked-list",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "232e6537caf3d26be3db280fb98d8dcd694df843",
+      "commit": { "message": "solution(leetcode): add iterative 'Middle of the Linked List'" },
+      "files": [
+        { "filename": "java/src/main/java/linked_list/iterative/MiddleOfTheLinkedList.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "153",
+      "title": "Find Minimum in Rotated Sorted Array",
+      "titleSlug": "find-minimum-in-rotated-sorted-array",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "fe6686db607d8cd1a9c658e1ffe9fa2fd587425a",
+      "commit": { "message": "solution(leetcode): add iterative 'Find Minimum in Rotated Sorted Array'" },
+      "files": [
+        { "filename": "java/src/main/java/array/iterative/FindMinimumInRotatedSortedArray.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "852",
+      "title": "Peak Index in a Mountain Array",
+      "titleSlug": "peak-index-in-a-mountain-array",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "7da60485256fec4d247ab662d929f913d1847249",
+      "commit": { "message": "solution(leetcode): add iterative 'Peak Index in a Mountain Array'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/PeakIndexInAMountainArray.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "704",
+      "title": "Binary Search",
+      "titleSlug": "binary-search",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "3156d104ea1c07cebb39880a82a6df1f55590245",
+      "commit": { "message": "solution(leetcode): update iterative 'Binary Search'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/BinarySearch.java", "status": "modified" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "744",
+      "title": "Find Smallest Letter Greater Than Target",
+      "titleSlug": "find-smallest-letter-greater-than-target",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "77130346b3c3787de281f3af6ad92a98a951c412",
+      "commit": { "message": "solution(leetcode): update iterative 'Find Smallest Letter Greater Than Target'" },
+      "files": [
+        {
+          "filename": "java/src/main/java/array/iterative/FindSmallestLetterGreaterThanTarget.java",
+          "status": "modified"
+        }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "34",
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "titleSlug": "find-first-and-last-position-of-element-in-sorted-array",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "dff652902b7439406412334244ed87eaa24158f6",
+      "commit": {
+        "message": "solution(leetcode): update iterative 'Find First and Last Position of Element in Sorted Array'"
+      },
+      "files": [
+        {
+          "filename": "java/src/main/java/array/iterative/FindFirstAndLastPositionOfElementInSortedArray.java",
+          "status": "modified"
+        }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "69",
+      "title": "Sqrt(x)",
+      "titleSlug": "sqrtx",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "99c8b34acadd491efe3474220eb79f14069ce99d",
+      "commit": { "message": "solution(leetcode): add iterative 'Sqrt(x)'" },
+      "files": [{ "filename": "java/src/main/java/math/iterative/SqrtX.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "34",
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "titleSlug": "find-first-and-last-position-of-element-in-sorted-array",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "2ee51e968809c0f7b1aaea676eda6a2ce14336f6",
+      "commit": {
+        "message": "solution(leetcode): add iterative 'Find First and Last Position of Element in Sorted Array'"
+      },
+      "files": [
+        {
+          "filename": "java/src/main/java/array/iterative/FindFirstAndLastPositionOfElementInSortedArray.java",
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "744",
+      "title": "Find Smallest Letter Greater Than Target",
+      "titleSlug": "find-smallest-letter-greater-than-target",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "14e1c285011fb3ae9272ab188e7d0c1558a0ef05",
+      "commit": { "message": "solution(leetcode): add iterative 'Find Smallest Letter Greater Than Target'" },
+      "files": [
+        { "filename": "java/src/main/java/array/iterative/FindSmallestLetterGreaterThanTarget.java", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "704",
+      "title": "Binary Search",
+      "titleSlug": "binary-search",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "92ab7d01e9fceac610b01e02fc729e6ca4ef0dee",
+      "commit": { "message": "solution(leetcode): add iterative 'Binary Search'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/BinarySearch.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "1",
+      "title": "Two Sum",
+      "titleSlug": "two-sum",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "ef65ef4de2f55e84cf81eadd421a41b14bef1a2f",
+      "commit": { "message": "solution(leetcode): add iterative 'Two Sum'" },
+      "files": [{ "filename": "java/src/main/java/array/iterative/TwoSum.java", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "62",
+      "title": "Unique Paths",
+      "titleSlug": "unique-paths",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "5cb6d69245424ba6c1630f1a60385518ce4cf337",
+      "commit": { "message": "solution(leetcode): add iterative 'Unique Paths'" },
+      "files": [{ "filename": "scala/src/main/scala/array/iterative/UniquePaths.scala", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "17",
+      "title": "Letter Combinations of a Phone Number",
+      "titleSlug": "letter-combinations-of-a-phone-number",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "d79cd81c1cb13a93db3d871f312e7cc7a5e3b85f",
+      "commit": { "message": "solution(leetcode): add recursive 'Letter Combinations of a Phone Number'" },
+      "files": [
+        {
+          "filename": "scala/src/main/scala/string/recursive/LetterCombinationsOfAPhoneNumber.scala",
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "235",
+      "title": "Lowest Common Ancestor of a Binary Search Tree",
+      "titleSlug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "9f02594f31934515f21f19164445663d56d62c59",
+      "commit": { "message": "solution(leetcode): add recursive 'Lowest Common Ancestor of a Binary Search Tree'" },
+      "files": [
+        {
+          "filename": "scala/src/main/scala/tree/recursive/LowestCommonAncestorOfABinarySearchTree.scala",
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "110",
+      "title": "Balanced Binary Tree",
+      "titleSlug": "balanced-binary-tree",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "5a6f827fa88eb94e4f55c45050afe9b984f5afb0",
+      "commit": { "message": "solution(leetcode): add recursive 'Balanced Binary Tree'" },
+      "files": [{ "filename": "scala/src/main/scala/tree/recursive/BalancedBinaryTree.scala", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "104",
+      "title": "Maximum Depth of Binary Tree",
+      "titleSlug": "maximum-depth-of-binary-tree",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "7c195072e529e2a0eee74aed6dba5da404851220",
+      "commit": { "message": "solution(leetcode): add recursive 'Maximum Depth of Binary Tree'" },
+      "files": [{ "filename": "scala/src/main/scala/tree/recursive/MaximumDepthOfBinaryTree.scala", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "3",
+      "title": "Longest Substring Without Repeating Characters",
+      "titleSlug": "longest-substring-without-repeating-characters",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "0f844b297af04effc4fefd6d5dfeed22f61714ab",
+      "commit": { "message": "solution(leetcode): add recursive 'Longest Substring Without Repeating Characters'" },
+      "files": [
+        {
+          "filename": "scala/src/main/scala/string/recursive/LongestSubstringWithoutRepeatingCharacters.scala",
+          "status": "added"
+        }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "438",
+      "title": "Find All Anagrams in a String",
+      "titleSlug": "find-all-anagrams-in-a-string",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "06b1850b0a420498da6ed9753928465aaf0b95ab",
+      "commit": { "message": "solution(leetcode): add recursive 'Find All Anagrams in a String'" },
+      "files": [
+        { "filename": "scala/src/main/scala/string/recursive/FindAllAnagramsInAString.scala", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "11",
+      "title": "Container With Most Water",
+      "titleSlug": "container-with-most-water",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "5781c7daab7f1eb356404ef8b02e401897603448",
+      "commit": { "message": "solution(leetcode): add recursive 'Container With Most Water'" },
+      "files": [{ "filename": "scala/src/main/scala/array/recursive/ContainerWithMostWater.scala", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "125",
+      "title": "Valid Palindrome",
+      "titleSlug": "valid-palindrome",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "3b188787b50dec6a0295013432112441d8f0f572",
+      "commit": { "message": "solution(leetcode): add recursive 'Valid Palindrome'" },
+      "files": [{ "filename": "scala/src/main/scala/string/recursive/ValidPalindrome.scala", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "167",
+      "title": "Two Sum II - Input Array Is Sorted",
+      "titleSlug": "two-sum-ii-input-array-is-sorted",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "980de8bebf989a9d91976389fb8fbaac0fb05a1a",
+      "commit": { "message": "solution(leetcode): add recursive 'Two Sum II - Input Array Is Sorted'" },
+      "files": [
+        { "filename": "scala/src/main/scala/array/recursive/TwoSumInputArrayIsSorted.scala", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "283",
+      "title": "Move Zeroes",
+      "titleSlug": "move-zeroes",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "7194f6f18e50dcb2af6b55f604647d0d248f923f",
+      "commit": { "message": "solution(leetcode): add recursive 'Move Zeroes'" },
+      "files": [{ "filename": "scala/src/main/scala/array/recursive/MoveZeroes.scala", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "876",
+      "title": "Middle of the Linked List",
+      "titleSlug": "middle-of-the-linked-list",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "ba1632964139fe53ce6a385cf3638c2147f10d5e",
+      "commit": { "message": "solution(leetcode): add recursive 'Middle of the Linked List'" },
+      "files": [
+        { "filename": "scala/src/main/scala/linked_list/recursive/MiddleOfTheLinkedList.scala", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "26",
+      "title": "Remove Duplicates from Sorted Array",
+      "titleSlug": "remove-duplicates-from-sorted-array",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "5f723a99d820bdd93db72af2be485a9467e81c21",
+      "commit": { "message": "solution(leetcode): add recursive 'Remove Duplicates from Sorted Array'" },
+      "files": [
+        { "filename": "scala/src/main/scala/array/recursive/RemoveDuplicatesFromSortedArray.scala", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "704",
+      "title": "Binary Search",
+      "titleSlug": "binary-search",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "80d0e6c9186f48fb622714575f61463c30a46603",
+      "commit": { "message": "solution(leetcode): add recursive 'Binary Search'" },
+      "files": [{ "filename": "scala/src/main/scala/array/recursive/BinarySearch.scala", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "69",
+      "title": "Sqrt(x)",
+      "titleSlug": "sqrtx",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "79ee42984f77e1e483504678ae7071ba3ab86999",
+      "commit": { "message": "solution(leetcode): add iterative 'Sqrt(x)'" },
+      "files": [{ "filename": "cpp/src/math/iterative/Sqrtx.cpp", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "34",
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "titleSlug": "find-first-and-last-position-of-element-in-sorted-array",
+      "difficulty": "Medium",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "6b1d4d59b4fa19c9d49a3268c5521b5fb95ea936",
+      "commit": {
+        "message": "solution(leetcode): add iterative 'Find First and Last Position of Element in Sorted Array'"
+      },
+      "files": [
+        { "filename": "cpp/src/array/iterative/FindFirstAndLastPositionOfElementInSortedArray.cpp", "status": "added" }
+      ]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "704",
+      "title": "Binary Search",
+      "titleSlug": "binary-search",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "62972ac3d42f9f1f2007dc4e3a7d704eda5eacba",
+      "commit": { "message": "solution(leetcode): update iterative 'Binary Search'" },
+      "files": [{ "filename": "cpp/src/array/iterative/BinarySearch.cpp", "status": "modified" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "744",
+      "title": "Find Smallest Letter Greater Than Target",
+      "titleSlug": "find-smallest-letter-greater-than-target",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "85dbdc7e973642350f6ebdece55276fef235f496",
+      "commit": { "message": "solution(leetcode): update iterative 'Find Smallest Letter Greater Than Target'" },
+      "files": [{ "filename": "cpp/src/array/iterative/FindSmallestLetterGreaterThanTarget.cpp", "status": "modified" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "744",
+      "title": "Find Smallest Letter Greater Than Target",
+      "titleSlug": "find-smallest-letter-greater-than-target",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "067e02897c0cd9193dae617d2f6e2d097352dac9",
+      "commit": { "message": "solution(leetcode): add iterative 'Find Smallest Letter Greater Than Target'" },
+      "files": [{ "filename": "cpp/src/array/iterative/FindSmallestLetterGreaterThanTarget.cpp", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "704",
+      "title": "Binary Search",
+      "titleSlug": "binary-search",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "7ca39ae084bc3c74432c4a91012d8940e9a26cb0",
+      "commit": { "message": "solution(leetcode): add iterative 'Binary Search'" },
+      "files": [{ "filename": "cpp/src/array/iterative/BinarySearch.cpp", "status": "added" }]
+    }
+  },
+  {
+    "question": {
+      "questionFrontendId": "704",
+      "title": "Binary Search",
+      "titleSlug": "binary-search",
+      "difficulty": "Easy",
+      "topicTags": [],
+      "similarQuestionList": []
+    },
+    "commit": {
+      "sha": "ae71a22158500228d5fb050e883606d9ab7bdafa",
+      "commit": { "message": "solution(leetcode): add iterative 'Binary Search'" },
+      "files": [{ "filename": "python/src/array/iterative/BinarySearch.py", "status": "added" }]
+    }
+  }
+]
