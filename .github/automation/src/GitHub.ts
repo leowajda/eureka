@@ -1,8 +1,7 @@
 import { Array as Arr, Config, Context, Effect, flow, Layer, Option, Schedule, Schema } from "effect"
-import type { HttpClientError } from "effect/http"
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
+import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
 
-import { changes, commit, CommitReply, Comparison, pullRequest, PullRequestReply } from "./GitHubReply.ts"
+import { CommitReply, Comparison, PullRequestReply } from "./GitHubReply.ts"
 import type { Content, PullRequest } from "./PullRequest.ts"
 import type { Branch } from "./Solution.ts"
 
@@ -22,7 +21,9 @@ export class GitHubError extends Schema.TaggedError<GitHubError, { readonly bran
 type Failure = HttpClientError.HttpClientError | Schema.SchemaError
 
 const answer = (error: Failure): Option.Option<HttpClientResponse.HttpClientResponse> =>
-  error._tag === "HttpClientError" ? Option.fromUndefinedOr(error.response) : Option.none()
+  Option.liftPredicate(error, HttpClientError.isHttpClientError).pipe(
+    Option.flatMap(({ response }) => Option.fromUndefinedOr(response))
+  )
 
 const refuse =
   (request: HttpClientRequest.HttpClientRequest) =>
@@ -95,21 +96,17 @@ export class GitHub extends Context.Service<
             ({ sha }) => ask(read, HttpClientRequest.get(`/commits/${sha}`), CommitReply),
             { concurrency: 4 }
           )
-          return { changes: Arr.flatMap(comparison.files, changes), commits: Arr.map(commits, commit) }
+          return { changes: comparison.files, commits }
         }),
         pullRequest: Effect.fn("GitHub.pullRequest")((base, head) =>
           ask(
             read,
             HttpClientRequest.get("/pulls", { urlParams: { state: "open", base, head: `${owner}:${head}` } }),
             Schema.Array(PullRequestReply)
-          ).pipe(Effect.map(flow(Arr.head, Option.map(pullRequest))))
+          ).pipe(Effect.map(Arr.head))
         ),
         open: Effect.fn("GitHub.open")((draft) =>
-          ask(
-            write,
-            HttpClientRequest.post("/pulls").pipe(HttpClientRequest.bodyJsonUnsafe(draft)),
-            PullRequestReply
-          ).pipe(Effect.map(pullRequest))
+          ask(write, HttpClientRequest.post("/pulls").pipe(HttpClientRequest.bodyJsonUnsafe(draft)), PullRequestReply)
         ),
         update: Effect.fn("GitHub.update")((number, content) =>
           ask(

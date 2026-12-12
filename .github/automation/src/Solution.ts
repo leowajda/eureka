@@ -1,4 +1,5 @@
-import { Array as Arr, Effect, Option, Order, Schema } from "effect"
+import type { Option } from "effect"
+import { Array as Arr, Effect, Schema } from "effect"
 
 import { Problem, Slug } from "./Problem.ts"
 
@@ -76,31 +77,28 @@ export const slug = (branch: string): Effect.Effect<Slug, NotSolutionBranch> =>
 export const subject = (problem: Problem, change: Change): string =>
   `solution(leetcode): ${change.action} ${change.approach} '${problem.title}'`
 
-const byPriority = Order.mapInput(Order.Number, (action: Action) => Action.literals.indexOf(action))
-
-const violation = (problem: Problem, commit: Commit): Option.Option<Violation> => {
-  const kinds = Arr.dedupeWith(commit.changes, Schema.toEquivalence(Change))
-  if (kinds.length > 1) {
-    return Option.some(Violation.cases.MixedCommit.make({ sha: commit.sha }))
-  }
-  return Arr.head(kinds).pipe(
-    Option.map((change) => subject(problem, change)),
-    Option.filter((expected) => expected !== commit.subject),
-    Option.map((expected) => Violation.cases.WrongSubject.make({ sha: commit.sha, actual: commit.subject, expected }))
+const check = (problem: Problem, commit: Commit): Effect.Effect<ReadonlyArray<string>, Violation> =>
+  Effect.succeed(Arr.dedupe(Arr.map(commit.changes, (change) => subject(problem, change)))).pipe(
+    Effect.filterOrFail(
+      (subjects) => subjects.length < 2,
+      () => Violation.cases.MixedCommit.make({ sha: commit.sha })
+    ),
+    Effect.filterOrFail(
+      Arr.every((expected) => expected === commit.subject),
+      ([expected = ""]) => Violation.cases.WrongSubject.make({ sha: commit.sha, actual: commit.subject, expected })
+    )
   )
-}
+
+const action = (changes: ReadonlyArray<Change>): Option.Option<Action> =>
+  Arr.findFirst(Action.literals, (candidate) => Arr.some(changes, (change) => change.action === candidate))
 
 export const solve = Effect.fn("Solution.solve")(function* (
   problem: Problem,
   branch: Branch
 ): Effect.fn.Return<Solution, NoSolution | InvalidCommits> {
-  const actions = Arr.map(branch.changes, (change) => change.action)
-  if (!Arr.isReadonlyArrayNonEmpty(actions)) {
-    return yield* NoSolution.make({ slug: problem.slug })
-  }
-  const violations = Arr.getSomes(Arr.map(branch.commits, (commit) => violation(problem, commit)))
-  if (Arr.isReadonlyArrayNonEmpty(violations)) {
-    return yield* InvalidCommits.make({ violations })
-  }
-  return { problem, action: Arr.min(actions, byPriority) }
+  const first = yield* Effect.fromOption(action(branch.changes), () => NoSolution.make({ slug: problem.slug }))
+  yield* Effect.validate(branch.commits, (commit) => check(problem, commit), { discard: true }).pipe(
+    Effect.mapError((violations) => InvalidCommits.make({ violations }))
+  )
+  return { problem, action: first }
 })
