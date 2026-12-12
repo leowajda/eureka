@@ -1,0 +1,78 @@
+{
+  "$schema": "./node_modules/@effect/tsgo/schema.json",
+  "compilerOptions": {
+    // Bun runs the newest JavaScript, and each file is a module. The types of
+    // Bun give the platform types that the types of Effect name.
+    "lib": ["ESNext"],
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "types": ["bun"],
+
+    // Bun finds each import and runs the file. The compiler only checks: it writes no file.
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+
+    // Bun runs a TypeScript file as it is. A file can use only the syntax that
+    // disappears with its types, and an import must name a file that exists.
+    "erasableSyntaxOnly": true,
+    "noUncheckedSideEffectImports": true,
+
+    // The checks that "bun init" switches on.
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    // The compiler does not check the type files of the packages again.
+    "skipLibCheck": true,
+
+    // The checks that "bun init" leaves off. The type check is the first check
+    // that an agent meets, so it is as strict as the compiler permits.
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true,
+
+    // The linter reports a name that nothing uses. The compiler does not repeat it.
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+
+    // The options of the Effect rules. Oxlint reads them from this entry.
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        // Oxlint reports the Effect diagnostics. The editor does not repeat them.
+        "diagnostics": false,
+        // One import form: import { Effect } from "effect".
+        "barrelImportPackages": ["effect"],
+        // A function that returns an effect is an Effect.fn with a span name.
+        "effectFn": ["span", "inferred-span", "suggested-span"],
+        // The key of a service and the tag of a class are the name of the class.
+        "keyPatterns": [
+          { "target": "service", "pattern": "identifier" },
+          { "target": "taggedClass", "pattern": "identifier" }
+        ],
+        // Each unstable API that the program uses is on this list.
+        "allowedUnstableApis": [
+          "@effect/platform-bun/BunRuntime#runMain",
+          "effect/testing/TestConsole",
+          "effect/Arbitrary",
+          "effect/http/FetchHttpClient",
+          "effect/http/HttpBody",
+          "effect/http/HttpClient",
+          "effect/http/HttpClientError",
+          "effect/http/HttpClientRequest",
+          "effect/http/HttpClientResponse"
+        ],
+        // Each experimental API that the program uses is on this list.
+        "allowedExperimentalApis": [
+          "effect/graphql/GraphQL",
+          "effect/graphql/GraphQLClient",
+          "effect/graphql/GraphQLClientError",
+          "effect/graphql/GraphQLGroup",
+          "effect/graphql/GraphQLProtocol"
+        ]
+      }
+    ]
+  }
+}

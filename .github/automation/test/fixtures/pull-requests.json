@@ -1,0 +1,375 @@
+[
+  {
+    "branch": "solution/two-sum",
+    "comparison": {
+      "total_commits": 4,
+      "commits": [
+        {
+          "sha": "6aac4f6a7318bf8b03119834f0014536f0bb83c8",
+          "commit": { "message": "solution(leetcode): add iterative 'Two Sum'" }
+        },
+        {
+          "sha": "4378bbca6e43cee7b80ba6b2815e5c33d1fa1fda",
+          "commit": { "message": "solution(leetcode): add iterative 'Two Sum'" }
+        },
+        {
+          "sha": "a8e7646c300013611d0f0c4bba5d52c05c1273f4",
+          "commit": { "message": "solution(leetcode): update iterative 'Two Sum'" }
+        },
+        {
+          "sha": "988767cc6b4d3cc89dcb682c6bcf4b3b55b2c9b5",
+          "commit": { "message": "solution(leetcode): update iterative 'Two Sum'" }
+        }
+      ],
+      "files": [
+        { "filename": "cpp/src/array/iterative/TwoSum.cpp", "status": "added" },
+        { "filename": "python/src/array/iterative/TwoSum.py", "status": "added" }
+      ]
+    },
+    "commits": [
+      {
+        "sha": "6aac4f6a7318bf8b03119834f0014536f0bb83c8",
+        "commit": { "message": "solution(leetcode): add iterative 'Two Sum'" },
+        "files": [{ "filename": "cpp/src/array/iterative/TwoSum.cpp", "status": "added" }]
+      },
+      {
+        "sha": "4378bbca6e43cee7b80ba6b2815e5c33d1fa1fda",
+        "commit": { "message": "solution(leetcode): add iterative 'Two Sum'" },
+        "files": [{ "filename": "python/src/array/iterative/TwoSum.py", "status": "added" }]
+      },
+      {
+        "sha": "a8e7646c300013611d0f0c4bba5d52c05c1273f4",
+        "commit": { "message": "solution(leetcode): update iterative 'Two Sum'" },
+        "files": [
+          { "filename": "cpp/src/array/iterative/TwoSum.cpp", "status": "modified" },
+          { "filename": "python/src/array/iterative/TwoSum.py", "status": "modified" }
+        ]
+      },
+      {
+        "sha": "988767cc6b4d3cc89dcb682c6bcf4b3b55b2c9b5",
+        "commit": { "message": "solution(leetcode): update iterative 'Two Sum'" },
+        "files": [
+          { "filename": "cpp/src/array/iterative/TwoSum.cpp", "status": "modified" },
+          { "filename": "python/src/array/iterative/TwoSum.py", "status": "modified" }
+        ]
+      }
+    ],
+    "question": {
+      "data": {
+        "question": {
+          "questionFrontendId": "1",
+          "title": "Two Sum",
+          "titleSlug": "two-sum",
+          "difficulty": "Easy",
+          "topicTags": [{ "slug": "array" }, { "slug": "hash-table" }],
+          "similarQuestionList": [
+            { "questionFrontendId": "15", "title": "3Sum", "titleSlug": "3sum" },
+            { "questionFrontendId": "18", "title": "4Sum", "titleSlug": "4sum" },
+            {
+              "questionFrontendId": "167",
+              "title": "Two Sum II - Input Array Is Sorted",
+              "titleSlug": "two-sum-ii-input-array-is-sorted"
+            },
+            {
+              "questionFrontendId": "170",
+              "title": "Two Sum III - Data structure design",
+              "titleSlug": "two-sum-iii-data-structure-design"
+            },
+            { "questionFrontendId": "560", "title": "Subarray Sum Equals K", "titleSlug": "subarray-sum-equals-k" },
+            {
+              "questionFrontendId": "653",
+              "title": "Two Sum IV - Input is a BST",
+              "titleSlug": "two-sum-iv-input-is-a-bst"
+            },
+            { "questionFrontendId": "1099", "title": "Two Sum Less Than K", "titleSlug": "two-sum-less-than-k" },
+            {
+              "questionFrontendId": "1679",
+              "title": "Max Number of K-Sum Pairs",
+              "titleSlug": "max-number-of-k-sum-pairs"
+            },
+            { "questionFrontendId": "1711", "title": "Count Good Meals", "titleSlug": "count-good-meals" },
+            {
+              "questionFrontendId": "2006",
+              "title": "Count Number of Pairs With Absolute Difference K",
+              "titleSlug": "count-number-of-pairs-with-absolute-difference-k"
+            },
+            {
+              "questionFrontendId": "2023",
+              "title": "Number of Pairs of Strings With Concatenation Equal to Target",
+              "titleSlug": "number-of-pairs-of-strings-with-concatenation-equal-to-target"
+            },
+            {
+              "questionFrontendId": "2200",
+              "title": "Find All K-Distant Indices in an Array",
+              "titleSlug": "find-all-k-distant-indices-in-an-array"
+            },
+            {
+              "questionFrontendId": "2351",
+              "title": "First Letter to Appear Twice",
+              "titleSlug": "first-letter-to-appear-twice"
+            },
+            {
+              "questionFrontendId": "2354",
+              "title": "Number of Excellent Pairs",
+              "titleSlug": "number-of-excellent-pairs"
+            },
+            {
+              "questionFrontendId": "2367",
+              "title": "Number of Arithmetic Triplets",
+              "titleSlug": "number-of-arithmetic-triplets"
+            },
+            {
+              "questionFrontendId": "2374",
+              "title": "Node With Highest Edge Score",
+              "titleSlug": "node-with-highest-edge-score"
+            },
+            {
+              "questionFrontendId": "2399",
+              "title": "Check Distances Between Same Letters",
+              "titleSlug": "check-distances-between-same-letters"
+            },
+            {
+              "questionFrontendId": "2395",
+              "title": "Find Subarrays With Equal Sum",
+              "titleSlug": "find-subarrays-with-equal-sum"
+            },
+            {
+              "questionFrontendId": "2441",
+              "title": "Largest Positive Integer That Exists With Its Negative",
+              "titleSlug": "largest-positive-integer-that-exists-with-its-negative"
+            },
+            {
+              "questionFrontendId": "2465",
+              "title": "Number of Distinct Averages",
+              "titleSlug": "number-of-distinct-averages"
+            },
+            {
+              "questionFrontendId": "2824",
+              "title": "Count Pairs Whose Sum is Less than Target",
+              "titleSlug": "count-pairs-whose-sum-is-less-than-target"
+            }
+          ]
+        }
+      }
+    },
+    "pullRequest": {
+      "number": 41,
+      "title": "Add Two Sum",
+      "body": "[Two Sum](https://leetcode.com/problems/two-sum)\n\nRelated:\n- [#15 3Sum](https://leetcode.com/problems/3sum)\n- [#18 4Sum](https://leetcode.com/problems/4sum)\n- [#167 Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted)\n- [#170 Two Sum III - Data structure design](https://leetcode.com/problems/two-sum-iii-data-structure-design)\n- [#560 Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k)\n- [#653 Two Sum IV - Input is a BST](https://leetcode.com/problems/two-sum-iv-input-is-a-bst)\n- [#1099 Two Sum Less Than K](https://leetcode.com/problems/two-sum-less-than-k)\n- [#1679 Max Number of K-Sum Pairs](https://leetcode.com/problems/max-number-of-k-sum-pairs)\n- [#1711 Count Good Meals](https://leetcode.com/problems/count-good-meals)\n- [#2006 Count Number of Pairs With Absolute Difference K](https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k)\n- [#2023 Number of Pairs of Strings With Concatenation Equal to Target](https://leetcode.com/problems/number-of-pairs-of-strings-with-concatenation-equal-to-target)\n- [#2200 Find All K-Distant Indices in an Array](https://leetcode.com/problems/find-all-k-distant-indices-in-an-array)\n- [#2351 First Letter to Appear Twice](https://leetcode.com/problems/first-letter-to-appear-twice)\n- [#2354 Number of Excellent Pairs](https://leetcode.com/problems/number-of-excellent-pairs)\n- [#2367 Number of Arithmetic Triplets](https://leetcode.com/problems/number-of-arithmetic-triplets)\n- [#2374 Node With Highest Edge Score](https://leetcode.com/problems/node-with-highest-edge-score)\n- [#2399 Check Distances Between Same Letters](https://leetcode.com/problems/check-distances-between-same-letters)\n- [#2395 Find Subarrays With Equal Sum](https://leetcode.com/problems/find-subarrays-with-equal-sum)\n- [#2441 Largest Positive Integer That Exists With Its Negative](https://leetcode.com/problems/largest-positive-integer-that-exists-with-its-negative)\n- [#2465 Number of Distinct Averages](https://leetcode.com/problems/number-of-distinct-averages)\n- [#2824 Count Pairs Whose Sum is Less than Target](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target)\n",
+      "labels": [{ "name": "difficulty:easy" }, { "name": "topic:array" }, { "name": "topic:hash-table" }],
+      "assignees": []
+    }
+  },
+  {
+    "branch": "solution/find-minimum-in-rotated-sorted-array",
+    "comparison": {
+      "total_commits": 1,
+      "commits": [
+        {
+          "sha": "0ca75f20bc262f0ca90406301d2be0e44abbee08",
+          "commit": { "message": "solution(leetcode): add iterative 'Find Minimum in Rotated Sorted Array'" }
+        }
+      ],
+      "files": [{ "filename": "cpp/src/array/iterative/FindMinimumInRotatedSortedArray.cpp", "status": "added" }]
+    },
+    "commits": [
+      {
+        "sha": "0ca75f20bc262f0ca90406301d2be0e44abbee08",
+        "commit": { "message": "solution(leetcode): add iterative 'Find Minimum in Rotated Sorted Array'" },
+        "files": [{ "filename": "cpp/src/array/iterative/FindMinimumInRotatedSortedArray.cpp", "status": "added" }]
+      }
+    ],
+    "question": {
+      "data": {
+        "question": {
+          "questionFrontendId": "153",
+          "title": "Find Minimum in Rotated Sorted Array",
+          "titleSlug": "find-minimum-in-rotated-sorted-array",
+          "difficulty": "Medium",
+          "topicTags": [{ "slug": "array" }, { "slug": "binary-search" }],
+          "similarQuestionList": [
+            {
+              "questionFrontendId": "33",
+              "title": "Search in Rotated Sorted Array",
+              "titleSlug": "search-in-rotated-sorted-array"
+            },
+            {
+              "questionFrontendId": "154",
+              "title": "Find Minimum in Rotated Sorted Array II",
+              "titleSlug": "find-minimum-in-rotated-sorted-array-ii"
+            }
+          ]
+        }
+      }
+    },
+    "pullRequest": {
+      "number": 45,
+      "title": "Add Find Minimum in Rotated Sorted Array",
+      "body": "[Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array)\n\nRelated:\n- [#33 Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array)\n- [#154 Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii)\n",
+      "labels": [{ "name": "difficulty:medium" }, { "name": "topic:array" }, { "name": "topic:binary-search" }],
+      "assignees": [{ "login": "leowajda" }]
+    }
+  },
+  {
+    "branch": "solution/peak-index-in-a-mountain-array",
+    "comparison": {
+      "total_commits": 1,
+      "commits": [
+        {
+          "sha": "b536a0caaf76ff3b617747d79c89696ad6f7edc0",
+          "commit": { "message": "solution(leetcode): add iterative 'Peak Index in a Mountain Array'" }
+        }
+      ],
+      "files": [{ "filename": "cpp/src/array/iterative/PeakIndexInAMountainArray.cpp", "status": "added" }]
+    },
+    "commits": [
+      {
+        "sha": "b536a0caaf76ff3b617747d79c89696ad6f7edc0",
+        "commit": { "message": "solution(leetcode): add iterative 'Peak Index in a Mountain Array'" },
+        "files": [{ "filename": "cpp/src/array/iterative/PeakIndexInAMountainArray.cpp", "status": "added" }]
+      }
+    ],
+    "question": {
+      "data": {
+        "question": {
+          "questionFrontendId": "852",
+          "title": "Peak Index in a Mountain Array",
+          "titleSlug": "peak-index-in-a-mountain-array",
+          "difficulty": "Medium",
+          "topicTags": [{ "slug": "array" }, { "slug": "binary-search" }, { "slug": "ternary-search" }],
+          "similarQuestionList": [
+            { "questionFrontendId": "162", "title": "Find Peak Element", "titleSlug": "find-peak-element" },
+            { "questionFrontendId": "1095", "title": "Find in Mountain Array", "titleSlug": "find-in-mountain-array" },
+            {
+              "questionFrontendId": "1671",
+              "title": "Minimum Number of Removals to Make Mountain Array",
+              "titleSlug": "minimum-number-of-removals-to-make-mountain-array"
+            }
+          ]
+        }
+      }
+    },
+    "pullRequest": {
+      "number": 46,
+      "title": "Add Peak Index in a Mountain Array",
+      "body": "[Peak Index in a Mountain Array](https://leetcode.com/problems/peak-index-in-a-mountain-array)\n\nRelated:\n- [#162 Find Peak Element](https://leetcode.com/problems/find-peak-element)\n- [#1095 Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array)\n- [#1671 Minimum Number of Removals to Make Mountain Array](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array)\n",
+      "labels": [{ "name": "difficulty:medium" }, { "name": "topic:array" }, { "name": "topic:binary-search" }],
+      "assignees": [{ "login": "leowajda" }]
+    }
+  },
+  {
+    "branch": "solution/find-minimum-time-to-finish-all-jobs",
+    "comparison": {
+      "total_commits": 1,
+      "commits": [
+        {
+          "sha": "01a07d25d7ee96bd5fc2719b0f925d4f15a875e4",
+          "commit": { "message": "solution(leetcode): add iterative 'Find Minimum Time to Finish All Jobs'" }
+        }
+      ],
+      "files": [{ "filename": "cpp/src/array/iterative/FindMinimumTimeToFinishAllJobs.cpp", "status": "added" }]
+    },
+    "commits": [
+      {
+        "sha": "01a07d25d7ee96bd5fc2719b0f925d4f15a875e4",
+        "commit": { "message": "solution(leetcode): add iterative 'Find Minimum Time to Finish All Jobs'" },
+        "files": [{ "filename": "cpp/src/array/iterative/FindMinimumTimeToFinishAllJobs.cpp", "status": "added" }]
+      }
+    ],
+    "question": {
+      "data": {
+        "question": {
+          "questionFrontendId": "1723",
+          "title": "Find Minimum Time to Finish All Jobs",
+          "titleSlug": "find-minimum-time-to-finish-all-jobs",
+          "difficulty": "Hard",
+          "topicTags": [
+            { "slug": "array" },
+            { "slug": "dynamic-programming" },
+            { "slug": "backtracking" },
+            { "slug": "bit-manipulation" },
+            { "slug": "bitmask" }
+          ],
+          "similarQuestionList": [
+            {
+              "questionFrontendId": "1986",
+              "title": "Minimum Number of Work Sessions to Finish the Tasks",
+              "titleSlug": "minimum-number-of-work-sessions-to-finish-the-tasks"
+            },
+            {
+              "questionFrontendId": "2323",
+              "title": "Find Minimum Time to Finish All Jobs II",
+              "titleSlug": "find-minimum-time-to-finish-all-jobs-ii"
+            }
+          ]
+        }
+      }
+    },
+    "pullRequest": {
+      "number": 48,
+      "title": "Add Find Minimum Time to Finish All Jobs",
+      "body": "[Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs)\n\nRelated:\n- [#1986 Minimum Number of Work Sessions to Finish the Tasks](https://leetcode.com/problems/minimum-number-of-work-sessions-to-finish-the-tasks)\n- [#2323 Find Minimum Time to Finish All Jobs II](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs-ii)\n",
+      "labels": [
+        { "name": "difficulty:hard" },
+        { "name": "topic:array" },
+        { "name": "topic:dynamic-programming" },
+        { "name": "topic:bit-manipulation" },
+        { "name": "topic:backtracking" },
+        { "name": "topic:bitmask" }
+      ],
+      "assignees": [{ "login": "leowajda" }]
+    }
+  },
+  {
+    "branch": "solution/remove-duplicates-from-sorted-array",
+    "comparison": {
+      "total_commits": 1,
+      "commits": [
+        {
+          "sha": "642d9f8e7fd28e10347ff90c3ba072f9d5db4b69",
+          "commit": { "message": "solution(leetcode): add iterative 'Remove Duplicates from Sorted Array'" }
+        }
+      ],
+      "files": [{ "filename": "cpp/src/array/iterative/RemoveDuplicatesFromSortedArray.cpp", "status": "added" }]
+    },
+    "commits": [
+      {
+        "sha": "642d9f8e7fd28e10347ff90c3ba072f9d5db4b69",
+        "commit": { "message": "solution(leetcode): add iterative 'Remove Duplicates from Sorted Array'" },
+        "files": [{ "filename": "cpp/src/array/iterative/RemoveDuplicatesFromSortedArray.cpp", "status": "added" }]
+      }
+    ],
+    "question": {
+      "data": {
+        "question": {
+          "questionFrontendId": "26",
+          "title": "Remove Duplicates from Sorted Array",
+          "titleSlug": "remove-duplicates-from-sorted-array",
+          "difficulty": "Easy",
+          "topicTags": [{ "slug": "array" }, { "slug": "two-pointers" }],
+          "similarQuestionList": [
+            { "questionFrontendId": "27", "title": "Remove Element", "titleSlug": "remove-element" },
+            {
+              "questionFrontendId": "80",
+              "title": "Remove Duplicates from Sorted Array II",
+              "titleSlug": "remove-duplicates-from-sorted-array-ii"
+            },
+            {
+              "questionFrontendId": "2460",
+              "title": "Apply Operations to an Array",
+              "titleSlug": "apply-operations-to-an-array"
+            },
+            { "questionFrontendId": "2615", "title": "Sum of Distances", "titleSlug": "sum-of-distances" }
+          ]
+        }
+      }
+    },
+    "pullRequest": {
+      "number": 50,
+      "title": "Add Remove Duplicates from Sorted Array",
+      "body": "[Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array)\n\nRelated:\n- [#27 Remove Element](https://leetcode.com/problems/remove-element)\n- [#80 Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii)\n- [#2460 Apply Operations to an Array](https://leetcode.com/problems/apply-operations-to-an-array)\n- [#2615 Sum of Distances](https://leetcode.com/problems/sum-of-distances)\n",
+      "labels": [{ "name": "difficulty:easy" }, { "name": "topic:array" }, { "name": "topic:two-pointers" }],
+      "assignees": [{ "login": "leowajda" }]
+    }
+  }
+]

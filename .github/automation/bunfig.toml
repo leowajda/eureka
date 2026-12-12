@@ -1,0 +1,28 @@
+[install]
+# Each version in package.json is exact: two installs give the same packages.
+exact = true
+# A file can import only a package that package.json names.
+linker = "isolated"
+# A package that is absent is an error. Bun does not download it at run time.
+auto = "disable"
+# Bun installs only a version that is at least seven days old, as the cooldown of Dependabot does.
+# A project from the template has no Dependabot, so this file keeps the delay.
+minimumReleaseAge = "7d"
+
+[test]
+# The order of the tests changes with each run, so no test can need a different test.
+randomize = true
+# Each line and each function of a file that a test loads must run in a test.
+# The count includes the helper in test/lib. It does not include the test files.
+coverage = true
+coverageThreshold = { lines = 1.0, functions = 1.0 }
+coverageSkipTestFiles = true
+
+[fmt]
+# The format of the Effect code base. The examples of the Effect team and the
+# code of this project look the same.
+printWidth = 120
+semi = false
+trailingComma = "none"
+# The formatter owns the order of the imports.
+sortImports = true
