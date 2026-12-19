@@ -89,22 +89,24 @@ A failed run leaves no wrong state: the next run makes the pull request correct.
 
 ## Forms
 
+No rule checks these, so check them yourself: a `throw`, the return type and the name of an `Effect.fn`, `undefined` in a type, an error that is a plain string, data with no Schema, and an identifier with no brand.
+
 - **Imports:** `import { Effect } from "effect"`. Each `import type` on its own line. A relative import names the file with its extension: `./Problem.ts`.
-- **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`. No rule checks the return type of the generator: write it.
+- **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`.
 - **Control flow:** no `if`, no early return, no flag parameter. Use `Effect.filterOrFail`, `Effect.fromOption`, `Effect.validate`, `Effect.when`, or `match` on an `Array`, an `Option` or a tagged union. A generator only puts effects in sequence.
 - **Replies:** a Schema decodes a reply directly into the model. No mapping function after the decode.
 - **Settings:** the function that needs a `Config` reads it. Do not pass it as a parameter.
 - **Return types:** on each function.
 - **Comments:** none in code. The name carries the meaning.
-- **Data:** a Schema for each value that enters or leaves the program, a brand for each identifier. No rule checks this.
+- **Data:** a Schema for each value that enters or leaves the program, a brand for each identifier.
 - **Errors:** a `Schema.TaggedError` class. No `throw`, no class that extends `Error`.
 - **Absence:** `Option`. No `null`, no `undefined`.
 - **Services:** a `Context.Service` class. Key: the class name. Layer: a static property.
-- **Entry:** `src/main.ts` provides the services and runs the program. `LeetCode.layer` provides its own GraphQL protocol. Only `main.ts` and the tests import `@effect/platform-bun`: a service asks for the Effect service, such as `HttpClient`, and `src/main.ts` provides the Bun or fetch layer. Only the tests import `bun:test` and `effect/testing`.
+- **Entry:** `src/main.ts` provides the services and runs the program. `LeetCode.layer` provides its own GraphQL protocol. Only `main.ts` and the tests import `@effect/platform-bun`: a service asks for the Effect service, such as `HttpClient`, and `src/main.ts` provides its layer. Only the tests import `bun:test` and `effect/testing`.
 - **Architecture:** `src/` does not import `test/`, and no file imports `src/main.ts`. The pure core (`Problem.ts`, `Solution.ts`, `PullRequest.ts`, `GitHubReply.ts`) does not import a port or the run. A port (`GitHub.ts`, `LeetCode.ts`) does not import the run (`Sync.ts`). The import graph has no cycle, also not of types. Add each new file of the core or of the ports to `moduleBoundaries` in `.rev-dep.config.jsonc`.
 - **Import graph:** `bun rev-dep imported-by --file src/Problem.ts` lists the files that import a file. `bun rev-dep files --entry-point src/main.ts` lists the files that an entry point loads. Start rev-dep only with `bun rev-dep`: that script turns its telemetry off.
 - **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async`, `Promise`.
 - **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
-- **Tests:** `it.effect` from `test/lib/effect.ts`. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
+- **Tests:** `it.effect` from `test/lib/effect.ts`. A test with no `expect` fails. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
 - **Properties:** `Arbitrary.checkEffect(Arbitrary.schema(S), property)`, then `expect(Arbitrary.formatCheckFailure(result)).toBeUndefined()`. Use it for each Schema and each pure rule.
 - **Experimental API:** `allowedExperimentalApis` in `tsconfig.json` lists each experimental Effect API in use. Add one entry for each API, and tell the person.
