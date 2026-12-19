@@ -28,7 +28,12 @@ const everyStatus = Effect.fn("everyStatus")(function* (
 ): Effect.fn.Return<boolean, Schema.SchemaError> {
   const found = yield* Effect.forEach(statuses, ([status]) => decode([{ status, filename }]), { concurrency: 1 })
   const expected = Arr.map(statuses, ([, actions]) =>
-    Arr.flatMap(actions, (action) => Option.toArray(Option.map(approach, (known) => ({ action, approach: known }))))
+    Arr.flatMap(actions, (action) =>
+      approach.pipe(
+        Option.map((known) => ({ action, approach: known })),
+        Option.toArray
+      )
+    )
   )
   return Arr.every(Arr.zip(found, expected), ([actual, wanted]) => sameChanges(actual, wanted))
 })

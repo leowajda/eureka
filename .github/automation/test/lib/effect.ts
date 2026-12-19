@@ -1,4 +1,4 @@
-import { onTestFinished, test } from "bun:test"
+import { expect, onTestFinished, test } from "bun:test"
 
 import type { Scope } from "effect"
 import { Effect, Fiber, Layer } from "effect"
@@ -17,6 +17,7 @@ const run = <A, E, R>(
   services: Layer.Layer<R>
 ): void => {
   test(name, () => {
+    expect.hasAssertions()
     const testEnded = new AbortController()
     const fiber = Effect.runFork(Effect.suspend(body).pipe(Effect.scoped, Effect.provide(services)), {
       signal: testEnded.signal

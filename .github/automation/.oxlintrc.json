@@ -24,8 +24,12 @@
     "effecttsgo/api-stability-leak": "off",
     // Asks for a second signature for pipe, which only a library needs.
     "effecttsgo/missing-pipeable-signature": "off",
+    // Asks for a layer outside its service class, so that a bundler can drop it. Here the layer is a static property of the class.
+    "effecttsgo/no-static-layer-on-service": "off",
     // Replaced by effecttsgo/global-json.
     "effecttsgo/prefer-schema-over-json": "off",
+    // Half of Effect 4 is unstable, also its Bun runtime and its test services. The exact versions in package.json keep it fixed.
+    "effecttsgo/unstable-api-usage": "off",
 
     // ────────────────────────────────────────────────────────────────────────
     // TYPESCRIPT (typescript)
@@ -152,6 +156,7 @@
       {
         "patterns": [{ "group": ["bun:*", "!bun:test"], "message": "Use @effect/platform-bun." }],
         "paths": [
+          { "name": "bun", "message": "Use @effect/platform-bun." },
           { "name": "axios", "message": "Use HttpClient from effect/http." },
           { "name": "fp-ts", "message": "Use Effect." },
           { "name": "lodash", "message": "Use Array, Record and String from effect." },
@@ -210,19 +215,23 @@
     "import/group-exports": "off",
     // Reports the same code as unicorn/prefer-module.
     "import/no-commonjs": "off",
+    // Replaced by circularImportsDetection in .rev-dep.config.jsonc, which also reports a cycle of type imports.
+    "import/no-cycle": "off",
     // Asks for the opposite of import/no-default-export.
     "import/no-named-export": "off",
     // effecttsgo/node-builtin-import reports the Node modules that Effect replaces.
     "import/no-nodejs-modules": "off",
     // A test imports the program with ../src/.
     "import/no-relative-parent-imports": "off",
+    // Replaced by circularImportsDetection in .rev-dep.config.jsonc.
+    "import/no-self-import": "off",
     // Asks for the opposite of import/no-default-export.
     "import/prefer-default-export": "off",
 
     // A relative import names the file with its extension: ./Hello.ts. A package import has none.
     "import/extensions": ["error", "always", { "ignorePackages": true }],
-    // At most 8 imported modules in a file, against the default of 10.
-    "import/max-dependencies": ["error", { "max": 8 }],
+    // At most 8 imported modules in a file, against the default of 10. A type import disappears at run time, so it does not count.
+    "import/max-dependencies": ["error", { "max": 8, "ignoreTypeImports": true }],
 
     // ────────────────────────────────────────────────────────────────────────
     // PROMISES (promise)
