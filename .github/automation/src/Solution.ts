@@ -31,11 +31,11 @@ export interface Branch extends Schema.Schema.Type<typeof Branch> {}
 export const Solution = Schema.Struct({ problem: Problem, action: Action })
 export interface Solution extends Schema.Schema.Type<typeof Solution> {}
 
-export const Violation = Schema.TaggedUnion({
+const Violation = Schema.TaggedUnion({
   MixedCommit: { sha: Schema.String },
   WrongSubject: { sha: Schema.String, actual: Schema.String, expected: Schema.String }
 })
-export type Violation = typeof Violation.Type
+type Violation = typeof Violation.Type
 
 const describe = Violation.match({
   MixedCommit: ({ sha }) => `Commit ${sha} has more than one action or approach. Use one commit for each.`,
