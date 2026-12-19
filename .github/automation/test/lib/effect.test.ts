@@ -1,6 +1,6 @@
 import { afterAll, expect } from "bun:test"
 
-import { Clock, Context, Effect, Fiber, Layer, MutableRef, Ref } from "effect"
+import { Clock, Context, Effect, Fiber, Layer, MutableRef, Number, Ref } from "effect"
 import { TestClock } from "effect/testing"
 
 import { it, tester } from "./effect.ts"
@@ -50,7 +50,7 @@ class Counter extends Context.Service<
     Counter,
     Effect.gen(function* () {
       const count = yield* Ref.make(0)
-      return Counter.of({ next: Ref.updateAndGet(count, (value) => value + 1) })
+      return Counter.of({ next: Ref.updateAndGet(count, Number.increment) })
     })
   )
 }
