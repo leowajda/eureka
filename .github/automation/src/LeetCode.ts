@@ -34,7 +34,8 @@ export class LeetCodeError extends Schema.TaggedError<LeetCodeError, { readonly 
 }
 
 export class LeetCode extends Context.Service<LeetCode, GraphQLClient.FromGroup<typeof Queries>>()("LeetCode") {
-  static readonly layer = Layer.effect(LeetCode, GraphQLClient.make(Queries)).pipe(
+  static readonly layer = GraphQLClient.make(Queries).pipe(
+    Layer.effect(LeetCode),
     Layer.provide(GraphQLProtocol.layerHttp({ url: "https://leetcode.com/graphql" }))
   )
 }

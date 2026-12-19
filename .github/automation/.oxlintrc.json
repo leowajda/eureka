@@ -24,6 +24,8 @@
     "effecttsgo/api-stability-leak": "off",
     // Asks for a second signature for pipe, which only a library needs.
     "effecttsgo/missing-pipeable-signature": "off",
+    // Asks for a layer outside its service class, so that a bundler can drop it. Here the layer is a static property of the class.
+    "effecttsgo/no-static-layer-on-service": "off",
     // Replaced by effecttsgo/global-json.
     "effecttsgo/prefer-schema-over-json": "off",
 
