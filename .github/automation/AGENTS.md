@@ -107,4 +107,4 @@ A failed run leaves no wrong state: the next run makes the pull request correct.
 - **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
 - **Tests:** `it.effect` from `test/lib/effect.ts`. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
 - **Properties:** `Arbitrary.checkEffect(Arbitrary.schema(S), property)`, then `expect(Arbitrary.formatCheckFailure(result)).toBeUndefined()`. Use it for each Schema and each pure rule.
-- **Unstable API:** `allowedUnstableApis` and `allowedExperimentalApis` in `tsconfig.json` list each unstable and each experimental Effect API in use. Add one entry for each API, and tell the person.
+- **Experimental API:** `allowedExperimentalApis` in `tsconfig.json` lists each experimental Effect API in use. Add one entry for each API, and tell the person.

@@ -28,8 +28,7 @@
     // The compiler does not check the type files of the packages again.
     "skipLibCheck": true,
 
-    // The checks that "bun init" leaves off. The type check is the first check
-    // that an agent meets, so it is as strict as the compiler permits.
+    // Two more checks, which "strict" does not switch on. Oxlint reports unreachable code and a missing return.
     "exactOptionalPropertyTypes": true,
     "noPropertyAccessFromIndexSignature": true,
 
@@ -45,30 +44,17 @@
         "diagnostics": false,
         // One import form: import { Effect } from "effect".
         "barrelImportPackages": ["effect"],
-        // A function that returns an effect is an Effect.fn with a span name.
+        // The forms of Effect.fn that Oxlint proposes for a function that returns an effect: each form has a span.
         "effectFn": ["span", "inferred-span", "suggested-span"],
         // The key of a service and the tag of a class are the name of the class.
         "keyPatterns": [
           { "target": "service", "pattern": "identifier" },
           { "target": "taggedClass", "pattern": "identifier" }
         ],
-        // Each unstable API that the program uses is on this list.
-        "allowedUnstableApis": [
-          "@effect/platform-bun/BunRuntime#runMain",
-          "effect/testing/TestConsole",
-          "effect/Arbitrary",
-          "effect/http/FetchHttpClient",
-          "effect/http/HttpBody",
-          "effect/http/HttpClient",
-          "effect/http/HttpClientError",
-          "effect/http/HttpClientRequest",
-          "effect/http/HttpClientResponse"
-        ],
-        // Each experimental API that the program uses is on this list.
+        // The GraphQL client of Effect, which src/LeetCode.ts uses, is experimental. Each such API in use is on this list.
         "allowedExperimentalApis": [
           "effect/graphql/GraphQL",
           "effect/graphql/GraphQLClient",
-          "effect/graphql/GraphQLClientError",
           "effect/graphql/GraphQLGroup",
           "effect/graphql/GraphQLProtocol"
         ]
