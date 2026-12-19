@@ -21,21 +21,25 @@ export class GitHubError extends Schema.TaggedError<GitHubError, { readonly bran
 type Failure = HttpClientError.HttpClientError | Schema.SchemaError
 
 const answer = (error: Failure): Option.Option<HttpClientResponse.HttpClientResponse> =>
-  Option.liftPredicate(error, HttpClientError.isHttpClientError).pipe(
+  error.pipe(
+    Option.liftPredicate(HttpClientError.isHttpClientError),
     Option.flatMap(({ response }) => Option.fromUndefinedOr(response))
   )
 
 const refuse =
   (request: HttpClientRequest.HttpClientRequest) =>
   (error: Failure): Effect.Effect<never, GitHubError> =>
-    Option.match(answer(error), {
-      onNone: () => Effect.succeed({ status: Option.none<number>(), detail: error.message }),
-      onSome: (response) =>
-        response.text.pipe(
-          Effect.orElseSucceed(() => error.message),
-          Effect.map((detail) => ({ status: Option.some(response.status), detail }))
-        )
-    }).pipe(Effect.flatMap((fields) => GitHubError.make({ request: `${request.method} ${request.url}`, ...fields })))
+    answer(error).pipe(
+      Option.match({
+        onNone: () => Effect.succeed({ status: Option.none<number>(), detail: error.message }),
+        onSome: (response) =>
+          response.text.pipe(
+            Effect.orElseSucceed(() => error.message),
+            Effect.map((detail) => ({ status: Option.some(response.status), detail }))
+          )
+      }),
+      Effect.flatMap((fields) => GitHubError.make({ request: `${request.method} ${request.url}`, ...fields }))
+    )
 
 const settings = Config.all({
   api: Config.String("GITHUB_API_URL").pipe(Config.withDefault("https://api.github.com")),
@@ -82,9 +86,8 @@ export class GitHub extends Context.Service<
     readonly update: (number: number, content: Content) => Effect.Effect<void, GitHubError>
   }
 >()("GitHub") {
-  static readonly layer = Layer.effect(
-    GitHub,
-    Effect.map(repository, ({ ask, owner, read, write }) =>
+  static readonly layer = repository.pipe(
+    Effect.map(({ ask, owner, read, write }) =>
       GitHub.of({
         branch: Effect.fn("GitHub.branch")(function* (
           base: string,
@@ -116,6 +119,7 @@ export class GitHub extends Context.Service<
           ).pipe(Effect.asVoid)
         )
       })
-    )
+    ),
+    Layer.effect(GitHub)
   )
 }
