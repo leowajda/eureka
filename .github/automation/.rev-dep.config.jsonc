@@ -1,0 +1,76 @@
+{
+  "$schema": "https://github.com/jayu/rev-dep/blob/master/config-schema/2.2.schema.json?raw=true",
+  "configVersion": "2.2",
+  // A check that finds no file is an error.
+  "failOnEmptyWorkspace": true,
+  "workspaces": [
+    {
+      "path": ".",
+      "prodEntryPoints": ["src/main.ts"],
+      "devEntryPoints": ["test/**/*.test.ts"],
+
+      // ────────────────────────────────────────────────────────────────────────
+      // DEAD CODE
+      // ────────────────────────────────────────────────────────────────────────
+
+      // Each file has a path from an entry point.
+      "orphanFilesDetection": [
+        { "enabled": true },
+        // A file in src that only the tests import is dead code too.
+        { "graphExclude": ["test/**"] },
+        // A file in src that no test loads is an error: the coverage does not count it. A type import loads no file.
+        { "graphExclude": ["src/main.ts"], "ignoreTypeImports": true }
+      ],
+      // The program is not a library: an export that no file uses is dead code, also in an entry point.
+      "unusedExportsDetection": { "validEntryPoints": [] },
+      // The same code in two places is one function.
+      "duplicatedCodeDetection": true,
+
+      // ────────────────────────────────────────────────────────────────────────
+      // PACKAGES
+      // ────────────────────────────────────────────────────────────────────────
+
+      "unusedNodeModulesDetection": {
+        // A package that a script runs is in use.
+        "pkgJsonFieldsWithBinaries": ["scripts"],
+        // Oxlint starts oxlint-tsgolint, and "bun check" starts typescript. No file names them.
+        "excludeModules": ["oxlint-tsgolint", "typescript"]
+      },
+      "missingNodeModulesDetection": true,
+      // The program imports no package from devDependencies.
+      "devDepsUsageOnProdDetection": true,
+
+      // ────────────────────────────────────────────────────────────────────────
+      // ARCHITECTURE
+      // ────────────────────────────────────────────────────────────────────────
+
+      // A cycle of type imports is a cycle too.
+      "circularImportsDetection": true,
+      // An import with a computed path passes each check in this file, so it is an error.
+      "unresolvedImportsDetection": { "reportNonLiteralImports": true },
+      // The first two rules are correct for each program. The others are the parts of this program: the pure core, then
+      // the ports, then the run.
+      "moduleBoundaries": [
+        { "name": "The program does not import the tests", "pattern": "src/**", "deny": ["test/**"] },
+        {
+          "name": "No file imports an entry point",
+          "pattern": "**",
+          "deny": ["src/main.ts", "test/**/*.test.ts"]
+        },
+        {
+          "name": "The pure core does not import a port or the run",
+          "pattern": "src/{GitHubReply,Problem,PullRequest,Solution}.ts",
+          "deny": ["src/{GitHub,LeetCode,Sync}.ts"]
+        },
+        { "name": "A port does not import the run", "pattern": "src/{GitHub,LeetCode}.ts", "deny": ["src/Sync.ts"] }
+      ],
+      // Oxlint bans the packages that no file can import. These packages belong to some files only.
+      "restrictedDirectImportersDetection": [
+        // Only the entry point and the tests know the platform. A service asks for an Effect service.
+        { "modules": ["@effect/platform-*"], "allowImporters": ["src/main.ts", "test/**"] },
+        // The test tools stay out of the program.
+        { "modules": ["bun:test", "effect/testing*"], "allowImporters": ["test/**"] }
+      ]
+    }
+  ]
+}

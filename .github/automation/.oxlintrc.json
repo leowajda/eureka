@@ -212,12 +212,16 @@
     "import/group-exports": "off",
     // Reports the same code as unicorn/prefer-module.
     "import/no-commonjs": "off",
+    // Replaced by circularImportsDetection in .rev-dep.config.jsonc, which also reports a cycle of type imports.
+    "import/no-cycle": "off",
     // Asks for the opposite of import/no-default-export.
     "import/no-named-export": "off",
     // effecttsgo/node-builtin-import reports the Node modules that Effect replaces.
     "import/no-nodejs-modules": "off",
     // A test imports the program with ../src/.
     "import/no-relative-parent-imports": "off",
+    // Replaced by circularImportsDetection in .rev-dep.config.jsonc.
+    "import/no-self-import": "off",
     // Asks for the opposite of import/no-default-export.
     "import/prefer-default-export": "off",
 
