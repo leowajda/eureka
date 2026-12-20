@@ -16,7 +16,7 @@ treeView-beta
             solution.yml ## each push to solution/**: runs the automation
         commitlint.yml ## Conventional Commits and the type solution
         dependabot.yml ## weekly: packages of the automation, GitHub Actions
-        README.md ## page that GitHub shows: the banner and one sentence
+        README.md ## page that GitHub shows: two badges, the banner and one sentence
         zizmor.yml ## an action must have a pinned reference
     art/ ## sync.svg is the banner: a binary search on the phase of a Fourier drawing; PNG renders in art/png (not in Git)
     cpp/ ## CMake; src/<topic>/<approach>/<Name>.cpp
