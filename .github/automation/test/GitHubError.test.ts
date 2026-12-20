@@ -14,7 +14,7 @@ const refused = tester(
 refused.effect("a refusal of GitHub gives the status and the answer of GitHub", () =>
   Effect.gen(function* () {
     const service = yield* GitHub
-    const failure = yield* Effect.flip(service.open({ title: "", body: "", head: "solution/two-sum", base: "master" }))
+    const failure = yield* Effect.flip(service.open({ title: "", body: "" }))
     const calls = yield* made
     expect(failure.message).toBe(
       'GitHub answered 403 to POST /pulls. {"message":"Resource not accessible by integration"}'
@@ -28,7 +28,7 @@ const changed = tester(services(() => Response.json({ unknown: "shape" }), {}))
 changed.effect("an answer in an unknown shape gives an error with no status", () =>
   Effect.gen(function* () {
     const service = yield* GitHub
-    const failure = yield* Effect.flip(service.pullRequest("master", "solution/two-sum"))
+    const failure = yield* Effect.flip(service.pullRequest)
     expect(Option.isNone(failure.status)).toBe(true)
     expect(failure.message).toStartWith("GitHub gave no usable answer to GET /pulls. ")
   })
@@ -39,7 +39,7 @@ const down = tester(services(() => new Response("upstream down", { status: 503 }
 down.effect("a read tries four times when GitHub is not available, and a write tries one time", () =>
   Effect.gen(function* () {
     const service = yield* GitHub
-    const read = yield* service.pullRequest("master", "solution/two-sum").pipe(Effect.flip, Effect.forkChild)
+    const read = yield* service.pullRequest.pipe(Effect.flip, Effect.forkChild)
     yield* TestClock.adjust("1 minute")
     const failure = yield* Fiber.join(read)
     yield* Effect.flip(service.update(7, { title: "", body: "", labels: [], assignees: [] }))

@@ -25,8 +25,8 @@ export interface Change extends Schema.Schema.Type<typeof Change> {}
 export const Commit = Schema.Struct({ sha: Schema.String, subject: Schema.String, changes: Schema.Array(Change) })
 export interface Commit extends Schema.Schema.Type<typeof Commit> {}
 
-export const Branch = Schema.Struct({ changes: Schema.Array(Change), commits: Schema.Array(Commit) })
-export interface Branch extends Schema.Schema.Type<typeof Branch> {}
+const Branch = Schema.Struct({ changes: Schema.Array(Change), commits: Schema.Array(Commit) })
+interface Branch extends Schema.Schema.Type<typeof Branch> {}
 
 export const Solution = Schema.Struct({ problem: Problem, action: Action })
 export interface Solution extends Schema.Schema.Type<typeof Solution> {}

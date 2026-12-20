@@ -2,8 +2,7 @@ import { Array as Arr, Config, Context, Effect, flow, Layer, Option, Schedule, S
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
 
 import { CommitReply, Comparison, PullRequestReply } from "./GitHubReply.ts"
-import type { Content, PullRequest } from "./PullRequest.ts"
-import type { Branch } from "./Solution.ts"
+import type { Content } from "./PullRequest.ts"
 
 export class GitHubError extends Schema.TaggedError<GitHubError, { readonly brand: unique symbol }>()("GitHubError", {
   request: Schema.String,
@@ -45,15 +44,17 @@ const settings = Config.all({
   api: Config.String("GITHUB_API_URL").pipe(Config.withDefault("https://api.github.com")),
   repository: Config.String("GITHUB_REPOSITORY"),
   owner: Config.String("GITHUB_REPOSITORY_OWNER"),
-  token: Config.Redacted("GITHUB_TOKEN")
+  token: Config.Redacted("GITHUB_TOKEN"),
+  base: Config.String("BASE_BRANCH").pipe(Config.withDefault("master")),
+  head: Config.String("GITHUB_REF_NAME")
 })
 
-const repository = Effect.gen(function* () {
-  const { api, owner, repository: name, token } = yield* settings
+const connection = Effect.gen(function* () {
+  const { api, repository, token, ...branches } = yield* settings
   const write = (yield* HttpClient.HttpClient).pipe(
     HttpClient.mapRequest(
       flow(
-        HttpClientRequest.prependUrl(`${api}/repos/${name}`),
+        HttpClientRequest.prependUrl(`${api}/repos/${repository}`),
         HttpClientRequest.bearerToken(token),
         HttpClientRequest.setHeaders({ accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" })
       )
@@ -69,57 +70,41 @@ const repository = Effect.gen(function* () {
     client
       .execute(request)
       .pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(reply)), Effect.catch(refuse(request)))
-  return { ask, owner, read, write }
+  return { ask, read, write, ...branches }
 })
 
-export class GitHub extends Context.Service<
-  GitHub,
-  {
-    readonly branch: (base: string, head: string) => Effect.Effect<Branch, GitHubError>
-    readonly pullRequest: (base: string, head: string) => Effect.Effect<Option.Option<PullRequest>, GitHubError>
-    readonly open: (draft: {
-      readonly title: string
-      readonly body: string
-      readonly head: string
-      readonly base: string
-    }) => Effect.Effect<PullRequest, GitHubError>
-    readonly update: (number: number, content: Content) => Effect.Effect<void, GitHubError>
-  }
->()("GitHub") {
-  static readonly layer = repository.pipe(
-    Effect.map(({ ask, owner, read, write }) =>
-      GitHub.of({
-        branch: Effect.fn("GitHub.branch")(function* (
-          base: string,
-          head: string
-        ): Effect.fn.Return<Branch, GitHubError> {
-          const comparison = yield* ask(read, HttpClientRequest.get(`/compare/${base}...${head}`), Comparison)
-          const commits = yield* Effect.forEach(
-            comparison.commits,
-            ({ sha }) => ask(read, HttpClientRequest.get(`/commits/${sha}`), CommitReply),
-            { concurrency: 4 }
-          )
-          return { changes: comparison.files, commits }
-        }),
-        pullRequest: Effect.fn("GitHub.pullRequest")((base, head) =>
-          ask(
-            read,
-            HttpClientRequest.get("/pulls", { urlParams: { state: "open", base, head: `${owner}:${head}` } }),
-            Schema.Array(PullRequestReply)
-          ).pipe(Effect.map(Arr.head))
-        ),
-        open: Effect.fn("GitHub.open")((draft) =>
-          ask(write, HttpClientRequest.post("/pulls").pipe(HttpClientRequest.bodyJsonUnsafe(draft)), PullRequestReply)
-        ),
-        update: Effect.fn("GitHub.update")((number, content) =>
-          ask(
-            write,
-            HttpClientRequest.patch(`/issues/${number}`).pipe(HttpClientRequest.bodyJsonUnsafe(content)),
-            Schema.Struct({ number: Schema.Int })
-          ).pipe(Effect.asVoid)
-        )
-      })
+const make = connection.pipe(
+  Effect.map(({ ask, base, head, owner, read, write }) => ({
+    branch: ask(read, HttpClientRequest.get(`/compare/${base}...${head}`), Comparison).pipe(
+      Effect.flatMap(({ commits, files }) =>
+        Effect.forEach(commits, ({ sha }) => ask(read, HttpClientRequest.get(`/commits/${sha}`), CommitReply), {
+          concurrency: 4
+        }).pipe(Effect.map((found) => ({ changes: files, commits: found })))
+      ),
+      Effect.withSpan("GitHub.branch")
     ),
-    Layer.effect(GitHub)
-  )
+    pullRequest: ask(
+      read,
+      HttpClientRequest.get("/pulls", { urlParams: { state: "open", base, head: `${owner}:${head}` } }),
+      Schema.Array(PullRequestReply)
+    ).pipe(Effect.map(Arr.head), Effect.withSpan("GitHub.pullRequest")),
+    open: Effect.fn("GitHub.open")(({ body, title }: Pick<Content, "body" | "title">) =>
+      ask(
+        write,
+        HttpClientRequest.post("/pulls").pipe(HttpClientRequest.bodyJsonUnsafe({ title, body, head, base })),
+        PullRequestReply
+      )
+    ),
+    update: Effect.fn("GitHub.update")((number: number, content: Content) =>
+      ask(
+        write,
+        HttpClientRequest.patch(`/issues/${number}`).pipe(HttpClientRequest.bodyJsonUnsafe(content)),
+        Schema.Struct({ number: Schema.Int })
+      ).pipe(Effect.asVoid)
+    )
+  }))
+)
+
+export class GitHub extends Context.Service<GitHub>()("GitHub", { make }) {
+  static readonly layer = GitHub.make.pipe(Layer.effect(GitHub))
 }

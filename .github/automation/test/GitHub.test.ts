@@ -35,7 +35,7 @@ const healthy = tester(
 healthy.effect("the branch state comes from the comparison and from each commit", () =>
   Effect.gen(function* () {
     const service = yield* GitHub
-    const state = yield* service.branch("master", "solution/two-sum")
+    const state = yield* service.branch
     const calls = yield* made
     const change = { action: "add", approach: "iterative" } as const
     expect(state).toEqual({ changes: [change], commits: [{ sha: "abc", subject: "subject", changes: [change] }] })
@@ -49,7 +49,7 @@ healthy.effect("the branch state comes from the comparison and from each commit"
 healthy.effect("the open pull request of a branch comes from the list of the owner", () =>
   Effect.gen(function* () {
     const service = yield* GitHub
-    const found = yield* service.pullRequest("master", "solution/two-sum")
+    const found = yield* service.pullRequest
     const calls = yield* made
     expect(Option.getOrThrow(found)).toEqual({
       number: 7,
@@ -67,7 +67,7 @@ healthy.effect("the open pull request of a branch comes from the list of the own
 healthy.effect("a new pull request and a changed pull request send their data as JSON", () =>
   Effect.gen(function* () {
     const service = yield* GitHub
-    const opened = yield* service.open({ title: "Add Two Sum", body: "text", head: "solution/two-sum", base: "master" })
+    const opened = yield* service.open({ title: "Add Two Sum", body: "text" })
     yield* service.update(opened.number, { title: "Add Two Sum", body: "text", labels: ["topic:array"], assignees: [] })
     const calls = yield* made
     expect(Arr.map(calls, (call) => [call.method, call.url, call.body])).toEqual([

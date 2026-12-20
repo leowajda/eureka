@@ -11,37 +11,23 @@ import type { InvalidCommits, NoSolution, NotSolutionBranch } from "./Solution.t
 type Failure =
   Config.ConfigError | GitHubError | InvalidCommits | LeetCodeError | NoSolution | NotSolutionBranch | UnknownProblem
 
-const target = Config.all({
-  base: Config.String("BASE_BRANCH").pipe(Config.withDefault("master")),
-  head: Config.String("GITHUB_REF_NAME")
-})
-
 const writes = Config.Boolean("DRY_RUN").pipe(Config.withDefault(false), Config.map(Bool.not))
 
 const decide = Effect.fn("Sync.decide")(function* (): Effect.fn.Return<Plan, Failure, GitHub | LeetCode> {
   const github = yield* GitHub
   const owner = yield* Config.String("GITHUB_REPOSITORY_OWNER")
-  const { base, head } = yield* target
-  const name = yield* slug(head)
-  const [found, state] = yield* Effect.all([problem(name), github.branch(base, head)], { concurrency: 2 })
+  const name = yield* Config.String("GITHUB_REF_NAME").pipe(Effect.flatMap(slug))
+  const [found, state] = yield* Effect.all([problem(name), github.branch], { concurrency: 2 })
   const solution = yield* solve(found, state)
-  const current = yield* github.pullRequest(base, head)
+  const current = yield* github.pullRequest
   return plan(current, content(solution, owner))
 })
 
-const apply = Effect.fn("Sync.apply")(function* (
-  step: Plan
-): Effect.fn.Return<void, Config.ConfigError | GitHubError, GitHub> {
-  const github = yield* GitHub
-  const { base, head } = yield* target
-  yield* Plan.match(step, {
-    Open: ({ content: wanted }) =>
-      github
-        .open({ title: wanted.title, body: wanted.body, head, base })
-        .pipe(Effect.flatMap((opened) => github.update(opened.number, wanted))),
-    Update: ({ content: wanted, number }) => github.update(number, wanted),
-    InSync: () => Effect.void
-  })
+const apply = Plan.match({
+  Open: ({ content: wanted }) =>
+    GitHub.use((github) => github.open(wanted).pipe(Effect.flatMap(({ number }) => github.update(number, wanted)))),
+  Update: ({ content: wanted, number }) => GitHub.use((github) => github.update(number, wanted)),
+  InSync: () => Effect.void
 })
 
 const line = Schema.encodeEffect(Schema.fromJsonString(Plan))

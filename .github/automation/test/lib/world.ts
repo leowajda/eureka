@@ -61,6 +61,7 @@ export const services = (
           GITHUB_REPOSITORY: "leowajda/eureka",
           GITHUB_REPOSITORY_OWNER: "leowajda",
           GITHUB_TOKEN: "secret",
+          GITHUB_REF_NAME: "solution/two-sum",
           ...settings
         })
       )
