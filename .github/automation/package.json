@@ -5,7 +5,7 @@
   "packageManager": "bun@1.4.5",
   "scripts": {
     "start": "bun src/main.ts",
-    "check": "bun fmt --check && bun check --no-script && oxlint && bun rev-dep config run --lint-config --list-all-issues && bun test",
+    "check": "! grep -rnE 'no-warning-comments|lint-disable' src test && bun fmt --check && bun check --no-script && oxlint && bun rev-dep config run --lint-config --list-all-issues && CI=true bun test",
     "fix": "oxlint --fix; bun fmt",
     "rev-dep": "REV_DEP_TELEMETRY_OFF=true rev-dep",
     "prepare": "effect-tsgo patch --oxlint"
@@ -18,6 +18,7 @@
     "@effect/tsgo": "0.77.1",
     "@types/bun": "1.4.5",
     "oxlint": "1.97.0",
+    "oxlint-plugin-eslint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "rev-dep": "3.4.0",
     "typescript": "7.0.2"

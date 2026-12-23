@@ -11,7 +11,7 @@ updates:
       include: scope
     groups:
       toolchain:
-        patterns: ["@effect/tsgo", "typescript", "oxlint", "oxlint-tsgolint"]
+        patterns: ["@effect/tsgo", "typescript", "oxlint*"]
       effect:
         patterns: ["effect", "@effect/*"]
         exclude-patterns: ["@effect/tsgo"]

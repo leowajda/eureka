@@ -28,7 +28,8 @@
     // The compiler does not check the type files of the packages again.
     "skipLibCheck": true,
 
-    // Two more checks, which "strict" does not switch on. Oxlint reports unreachable code and a missing return.
+    // Three more checks, which "strict" does not switch on. Oxlint reports unreachable code.
+    "noImplicitReturns": true,
     "exactOptionalPropertyTypes": true,
     "noPropertyAccessFromIndexSignature": true,
 
@@ -44,6 +45,8 @@
         "diagnostics": false,
         // One import form: import { Effect } from "effect".
         "barrelImportPackages": ["effect"],
+        // A class has a brand, so no plain object passes as one. A TaggedError needs none: its _tag separates it.
+        "brandedSchemaClasses": ["Class", "TaggedClass", "Error", "Opaque"],
         // The forms of Effect.fn that Oxlint proposes for a function that returns an effect: each form has a span.
         "effectFn": ["span", "inferred-span", "suggested-span"],
         // The key of a service and the tag of a class are the name of the class.

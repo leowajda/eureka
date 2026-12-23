@@ -33,8 +33,8 @@
       "unusedNodeModulesDetection": {
         // A package that a script runs is in use.
         "pkgJsonFieldsWithBinaries": ["scripts"],
-        // Oxlint starts oxlint-tsgolint, and "bun check" starts typescript. No file names them.
-        "excludeModules": ["oxlint-tsgolint", "typescript"]
+        // Oxlint starts oxlint-plugin-eslint and oxlint-tsgolint, and "bun check" starts typescript. No file names them.
+        "excludeModules": ["oxlint-plugin-eslint", "oxlint-tsgolint", "typescript"]
       },
       "missingNodeModulesDetection": true,
       // The program imports no package from devDependencies.

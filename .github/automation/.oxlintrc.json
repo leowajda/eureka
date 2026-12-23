@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
+  "jsPlugins": [{ "name": "eslint-js", "specifier": "oxlint-plugin-eslint" }],
   "plugins": ["effecttsgo", "typescript", "eslint", "unicorn", "import", "promise", "node", "oxc"],
   "options": {
     "typeAware": true,
@@ -26,8 +27,6 @@
     "effecttsgo/missing-pipeable-signature": "off",
     // Asks for a layer outside its service class, so that a bundler can drop it. Here the layer is a static property of the class.
     "effecttsgo/no-static-layer-on-service": "off",
-    // Replaced by effecttsgo/global-json.
-    "effecttsgo/prefer-schema-over-json": "off",
     // Half of Effect 4 is unstable, also its Bun runtime and its test services. The exact versions in package.json keep it fixed.
     "effecttsgo/unstable-api-usage": "off",
 
@@ -35,20 +34,16 @@
     // TYPESCRIPT (typescript)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as typescript/explicit-function-return-type.
-    "typescript/explicit-module-boundary-types": "off",
+    // Rejects return yield* in an Effect.fn that returns nothing. Replaced by noImplicitReturns in tsconfig.json.
+    "typescript/consistent-return": "off",
     // Replaced by typescript/no-empty-object-type.
     "typescript/no-empty-interface": "off",
-    // Reports the same code as typescript/no-require-imports.
-    "typescript/no-var-requires": "off",
     // Asks for the opposite of typescript/no-non-null-assertion.
     "typescript/non-nullable-type-assertion-style": "off",
     // Effect, Layer, Option and Schema are not read-only at each level, and code cannot change them.
     "typescript/prefer-readonly-parameter-types": "off",
     // Asks for the opposite of effecttsgo/async-function.
     "typescript/promise-function-async": "off",
-    // Reports the same code as effecttsgo/async-function.
-    "typescript/require-await": "off",
 
     // Array<A> and ReadonlyArray<A>, the form of the Effect code base.
     "typescript/array-type": ["error", { "default": "generic", "readonly": "generic" }],
@@ -56,8 +51,12 @@
     "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
     // A member is public with no word, so the word public is banned.
     "typescript/explicit-member-accessibility": ["error", { "accessibility": "no-public" }],
+    // Also reports String(cause) of an unknown value, which can give [object Object].
+    "typescript/no-base-to-string": ["error", { "checkUnknown": true }],
     // Permits interface User extends Schema.Schema.Type<typeof User> {}, which names an inferred type.
     "typescript/no-empty-object-type": ["error", { "allowInterfaces": "with-single-extends" }],
+    // Permits a written type for a parameter with a default. Without it, a parameter of an Effect.fn is any.
+    "typescript/no-inferrable-types": ["error", { "ignoreParameters": true }],
     // Permits declare namespace, which holds only types.
     "typescript/no-namespace": ["error", { "allowDeclarations": true }],
     // A Promise is only a value at the edge, and Effect.tryPromise takes it without a written type.
@@ -87,37 +86,34 @@
         "allowRegExp": false
       }
     ],
+    // A switch over a union has each case and no default. A switch over a string or a number has a default.
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      { "allowDefaultCaseForExhaustiveSwitch": false, "requireDefaultForNonUnion": true }
+    ],
 
     // ────────────────────────────────────────────────────────────────────────
     // JAVASCRIPT (eslint)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/unnecessary-arrow-block.
-    "eslint/arrow-body-style": "off",
     // Reports the same code as eslint/no-warning-comments.
     "eslint/capitalized-comments": "off",
+    // Asks for a default that no test can reach. Replaced by typescript/switch-exhaustiveness-check.
+    "eslint/default-case": "off",
     // A service, its Schema classes and its errors are classes in one module.
     "eslint/max-classes-per-file": "off",
-    // Reports the same code as effecttsgo/global-console, and as effecttsgo/global-console-in-effect in Effect code.
+    // Replaced by eslint/no-restricted-globals.
     "eslint/no-console": "off",
     // Asks for the opposite of import/consistent-type-specifier-style.
     "eslint/no-duplicate-imports": "off",
     // The call names the number: Duration.seconds(30).
     "eslint/no-magic-numbers": "off",
-    // Reports the same code as unicorn/no-negated-condition.
-    "eslint/no-negated-condition": "off",
     // A Schema and its type share one name: const UserId and type UserId.
     "eslint/no-redeclare": "off",
     // Asks for the opposite of unicorn/prefer-ternary.
     "eslint/no-ternary": "off",
-    // Reports the same code as typescript/only-throw-error.
-    "eslint/no-throw-literal": "off",
     // The type check reports a name that is not defined, and it knows the globals of Bun.
     "eslint/no-undef": "off",
-    // Reports the same code as typescript/prefer-promise-reject-errors.
-    "eslint/prefer-promise-reject-errors": "off",
-    // Reports the same code as effecttsgo/async-function.
-    "eslint/require-await": "off",
     // bun fmt sorts the imports.
     "eslint/sort-imports": "off",
     // The key order of a Schema.Struct is the field order of the encoded value.
@@ -143,20 +139,32 @@
     "eslint/new-cap": ["error", { "capIsNew": false }],
     // Also reports a change to a property of a parameter.
     "eslint/no-param-reassign": ["error", { "props": true }],
-    // Bun APIs only through @effect/platform-bun. No Effect rule reports these globals.
+    // The platform only through Effect, also with globalThis in front. The Effect rules miss some uses of these names.
     "eslint/no-restricted-globals": [
       "error",
-      { "name": "Bun", "message": "Use @effect/platform-bun." },
-      { "name": "Buffer", "message": "Use Uint8Array." },
-      { "name": "performance", "message": "Use Clock." }
+      {
+        "checkGlobalObject": true,
+        "globals": [
+          { "name": "Bun", "message": "Use @effect/platform-bun." },
+          { "name": "Buffer", "message": "Use Uint8Array." },
+          { "name": "console", "message": "Use Console or Effect.log." },
+          { "name": "performance", "message": "Use Clock." },
+          { "name": "process", "message": "Use Config, Stdio or Terminal." }
+        ]
+      }
     ],
-    // Bun modules only through @effect/platform-bun, except the test runner. No package that Effect replaces.
+    // Bun and Node modules only through Effect. A test takes it from the helper, which has no skip and no only. No package that Effect replaces.
     "eslint/no-restricted-imports": [
       "error",
       {
-        "patterns": [{ "group": ["bun:*", "!bun:test"], "message": "Use @effect/platform-bun." }],
+        "patterns": [{ "group": ["bun:*", "node:*", "!bun:test"], "message": "Use effect or @effect/platform-bun." }],
         "paths": [
           { "name": "bun", "message": "Use @effect/platform-bun." },
+          {
+            "name": "bun:test",
+            "allowImportNames": ["afterAll", "expect", "expectTypeOf"],
+            "message": "Use the it of test/lib/effect.ts. It has no describe, skip or only."
+          },
           { "name": "axios", "message": "Use HttpClient from effect/http." },
           { "name": "fp-ts", "message": "Use Effect." },
           { "name": "lodash", "message": "Use Array, Record and String from effect." },
@@ -166,10 +174,34 @@
         ]
       }
     ],
+    // A function returns its effect, and src/main.ts runs the program. import.meta.env has the data of process.env.
+    "eslint/no-restricted-properties": [
+      "error",
+      { "property": "env", "message": "Use Config." },
+      { "property": "runSync", "message": "Return the effect." }
+    ],
+    // Three forms of AGENTS.md that no other rule checks. Each selector describes the code that is wrong.
+    "eslint-js/no-restricted-syntax": [
+      "error",
+      {
+        "selector": "VariableDeclarator > CallExpression:not([callee.property.name='gen']) > FunctionExpression[generator=true]:not([returnType])",
+        "message": "Write the return type: Effect.fn.Return<A, E, R>."
+      },
+      {
+        "selector": "ThrowStatement",
+        "message": "Fail with a Schema.TaggedError: return yield* NotFound.make({ id })."
+      },
+      {
+        "selector": "Property[key.name=/^id$|Id$/] > MemberExpression[object.name='Schema'][property.name=/String$|Int$|Number$/]",
+        "message": "Give the identifier a brand: Schema.String.pipe(Schema.brand(\"UserId\"))."
+      }
+    ],
     // Permits _tag, the discriminant of each tagged value in Effect.
     "eslint/no-underscore-dangle": ["error", { "allow": ["_tag"] }],
     // Also reports a loop condition in a ternary that the loop never changes.
     "eslint/no-unmodified-loop-condition": ["error", { "checkConditionalExpressions": true }],
+    // Also reports a parameter that nothing reads. The name _name permits it.
+    "eslint/no-unused-vars": ["error", { "args": "all", "argsIgnorePattern": "^_" }],
     // Permits a later class or constant in a function body: Schema.suspend(() => File).
     "eslint/no-use-before-define": ["error", { "classes": false, "variables": false }],
     // The empty term matches each comment, so the code has no comments.
@@ -181,24 +213,28 @@
     // MODERN JAVASCRIPT (unicorn)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/extends-native-error.
+    // Also reports a class that extends Data.Error.
     "unicorn/custom-error-definition": "off",
     // A Schema is a tree of nested calls.
     "unicorn/max-nested-calls": "off",
-    // Reports the same code as import/no-default-export.
+    // Asks for a name for a default export, which import/no-default-export bans.
     "unicorn/no-anonymous-default-export": "off",
-    // Reports the same code as effecttsgo/prefer-effect-array.
+    // Also reports Flag.map(parse) of effect/cli.
+    "unicorn/no-array-callback-reference": "off",
+    // Also reports Array.forEach of Effect.
     "unicorn/no-array-for-each": "off",
     // In Array.map(users, format) of Effect, the second argument is the function, not this.
     "unicorn/no-array-method-this-argument": "off",
-    // Reports the same code as effecttsgo/prefer-effect-array.
+    // Also reports Array.reduce(0, Number.sum) of Effect.
     "unicorn/no-array-reduce": "off",
-    // Reports the same code as eslint/no-nested-ternary.
+    // Asks for parentheses that bun fmt removes.
     "unicorn/no-nested-ternary": "off",
-    // bun fmt sets the case of number literals.
+    // Asks for 0xFF. bun fmt writes 0xff.
     "unicorn/number-literal-case": "off",
     // Asks for the opposite of node/no-top-level-await.
     "unicorn/prefer-top-level-await": "off",
+    // Its fix also changes "utf-8" in a comparison with a header, and no check sees the damage.
+    "unicorn/text-encoding-identifier-case": "off",
     // Schema.TaggedError<A>()(...) makes a class, not an error.
     "unicorn/throw-new-error": "off",
 
@@ -213,18 +249,12 @@
     "import/exports-last": "off",
     // Each declaration has its own export, so a Schema and its type stay together.
     "import/group-exports": "off",
-    // Reports the same code as unicorn/prefer-module.
-    "import/no-commonjs": "off",
-    // Replaced by circularImportsDetection in .rev-dep.config.jsonc, which also reports a cycle of type imports.
-    "import/no-cycle": "off",
     // Asks for the opposite of import/no-default-export.
     "import/no-named-export": "off",
-    // effecttsgo/node-builtin-import reports the Node modules that Effect replaces.
+    // Replaced by eslint/no-restricted-imports.
     "import/no-nodejs-modules": "off",
     // A test imports the program with ../src/.
     "import/no-relative-parent-imports": "off",
-    // Replaced by circularImportsDetection in .rev-dep.config.jsonc.
-    "import/no-self-import": "off",
     // Asks for the opposite of import/no-default-export.
     "import/prefer-default-export": "off",
 
@@ -237,29 +267,52 @@
     // PROMISES (promise)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/new-promise.
+    // Asks for async and await, which effecttsgo/async-function bans.
     "promise/avoid-new": "off",
     // Effect.catch((error) => ...) is not a Node callback.
     "promise/prefer-await-to-callbacks": "off",
     // Effect.catch(...) is not a promise method.
     "promise/prefer-await-to-then": "off",
+    // Effect.catch(effect, recover) is not a promise method.
+    "promise/valid-params": "off",
 
     // ────────────────────────────────────────────────────────────────────────
     // NODE API (node)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/process-env, and as effecttsgo/process-env-in-effect in Effect code.
+    // Replaced by eslint/no-restricted-globals.
     "node/no-process-env": "off",
+    // Reads only the end of a name, so it also reports Effect.failSync. Replaced by eslint/no-restricted-properties.
+    "node/no-sync": "off",
 
     // ────────────────────────────────────────────────────────────────────────
     // OXLINT (oxc)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/async-function.
-    "oxc/no-async-await": "off",
     // Bun parses ?.
     "oxc/no-optional-chaining": "off",
     // Asks for the opposite of eslint/prefer-object-spread.
     "oxc/no-rest-spread-properties": "off"
-  }
+  },
+  "overrides": [
+    {
+      // A test is a list of steps, so it can be longer than the program. A fixture can hold the null of a foreign format.
+      "files": ["test/**"],
+      "rules": {
+        // expect(yield* users.find(id)) is as clear as a name for one use.
+        "effecttsgo/yield-in-call-argument": "off",
+        // These forms protect the program. A test reads encoded data, so its ids need no brand.
+        "eslint-js/no-restricted-syntax": "off",
+        "eslint/max-lines": ["error", { "max": 300 }],
+        "eslint/max-statements": ["error", { "max": 10 }],
+        "import/max-dependencies": "off",
+        "unicorn/no-null": "off"
+      }
+    },
+    {
+      // The helper is the one file that takes test from bun:test.
+      "files": ["test/lib/effect.ts"],
+      "rules": { "eslint/no-restricted-imports": "off" }
+    }
+  ]
 }
