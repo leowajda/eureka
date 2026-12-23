@@ -36,6 +36,7 @@ treeView-beta
     %% Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config.html
     %% Oxlint rules: https://oxc.rs/docs/guide/usage/linter/rules.html
     %% Effect rules: https://github.com/Effect-TS/tsgo/tree/main/docs/rules
+    %% Code patterns: https://eslint.org/docs/latest/rules/no-restricted-syntax
     .oxlintrc.json ## each category on; each entry is an exception, its reason in the comment above
     AGENTS.md
     CLAUDE.md ## link to AGENTS.md
@@ -44,7 +45,7 @@ treeView-beta
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format
     bunfig.toml ## exact installs, isolated linker, no auto-install, seven-day release delay, random test order, coverage threshold, format options
-    package.json ## check: bun fmt --check, bun check --no-script, oxlint, rev-dep, bun test; rev-dep: the tool with its telemetry off; prepare: patches Oxlint with the Effect rules
+    package.json ## check: a search for disable comments, bun fmt --check, bun check --no-script, oxlint, rev-dep, bun test with CI=true (no only, no new snapshot); rev-dep: the tool with its telemetry off; prepare: patches Oxlint with the Effect rules
     %% TypeScript options: https://www.typescriptlang.org/tsconfig/
     %% Options of the Effect rules: https://github.com/Effect-TS/tsgo#plugin-options
     tsconfig.json ## strict types; options of the Effect rules
@@ -89,7 +90,7 @@ A failed run leaves no wrong state: the next run makes the pull request correct.
 
 ## Forms
 
-No rule checks these, so check them yourself: a `throw`, the return type and the name of an `Effect.fn`, `undefined` in a type, an error that is a plain string, data with no Schema, and an identifier with no brand.
+No rule checks these, so check them yourself: the name of an `Effect.fn`, `undefined` in a type, an error that is a plain string, and data with no Schema.
 
 - **Imports:** `import { Effect } from "effect"`. Each `import type` on its own line. A relative import names the file with its extension: `./Problem.ts`.
 - **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`.
@@ -100,13 +101,13 @@ No rule checks these, so check them yourself: a `throw`, the return type and the
 - **Comments:** none in code. The name carries the meaning.
 - **Data:** a Schema for each value that enters or leaves the program, a brand for each identifier.
 - **Errors:** a `Schema.TaggedError` class. No `throw`, no class that extends `Error`.
-- **Absence:** `Option`. No `null`, no `undefined`.
+- **Absence:** `Option`. No `null`, no `undefined`. A test can write the `null` of a foreign format.
 - **Services:** a `Context.Service` class. Key: the class name. Layer: a static property.
 - **Entry:** `src/main.ts` provides the services and runs the program. `LeetCode.layer` provides its own GraphQL protocol. Only `main.ts` and the tests import `@effect/platform-bun`: a service asks for the Effect service, such as `HttpClient`, and `src/main.ts` provides its layer. Only the tests import `bun:test` and `effect/testing`.
 - **Architecture:** `src/` does not import `test/`, and no file imports `src/main.ts`. The pure core (`Problem.ts`, `Solution.ts`, `PullRequest.ts`, `GitHubReply.ts`) does not import a port or the run. A port (`GitHub.ts`, `LeetCode.ts`) does not import the run (`Sync.ts`). The import graph has no cycle, also not of types. Add each new file of the core or of the ports to `moduleBoundaries` in `.rev-dep.config.jsonc`.
 - **Import graph:** `bun rev-dep imported-by --file src/Problem.ts` lists the files that import a file. `bun rev-dep files --entry-point src/main.ts` lists the files that an entry point loads. Start rev-dep only with `bun rev-dep`: that script turns its telemetry off.
-- **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async`, `Promise`.
+- **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process`, `import.meta.env`, `fetch`, `node:` module, `async`, `Promise`.
 - **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
-- **Tests:** `it.effect` from `test/lib/effect.ts`. A test with no `expect` fails. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
+- **Tests:** `it.effect` from `test/lib/effect.ts`. A test with no `expect` fails. A type test is `expectTypeOf` at the top level of the file. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
 - **Properties:** `Arbitrary.checkEffect(Arbitrary.schema(S), property)`, then `expect(Arbitrary.formatCheckFailure(result)).toBeUndefined()`. Use it for each Schema and each pure rule.
 - **Experimental API:** `allowedExperimentalApis` in `tsconfig.json` lists each experimental Effect API in use. Add one entry for each API, and tell the person.

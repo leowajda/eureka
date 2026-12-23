@@ -1,17 +1,17 @@
 # dependencies (bun install)
 node_modules
 
-# output
-out
-dist
+# output. Each folder starts with /, because the checks skip an ignored folder, such as src/logs.
+/out
+/dist
 *.tgz
 
 # code coverage
-coverage
+/coverage
 *.lcov
 
 # logs
-logs
+/logs
 *.log
 report.*.json
 
