@@ -10,6 +10,7 @@ config:
 ---
 treeView-beta
     .github/
+        assets/ ## sync.svg is the banner: a binary search on the phase of a Fourier drawing; PNG renders in .github/assets/png (not in Git)
         automation/ :::highlight ## Effect program that keeps the pull request of a solution branch correct; read its AGENTS.md
         workflows/
             checks.yml ## each push: commit messages, gate of the automation, lint of the workflows, build of each language
@@ -18,7 +19,6 @@ treeView-beta
         dependabot.yml ## weekly: packages of the automation, GitHub Actions
         README.md ## page that GitHub shows: two badges, the banner and one sentence
         zizmor.yml ## an action must have a pinned reference
-    art/ ## sync.svg is the banner: a binary search on the phase of a Fourier drawing; PNG renders in art/png (not in Git)
     cpp/ ## CMake; src/<topic>/<approach>/<Name>.cpp
     java/ ## Gradle; src/main/java/<topic>/<approach>/<Name>.java
     python/ ## src/<topic>/<approach>/<Name>.py
