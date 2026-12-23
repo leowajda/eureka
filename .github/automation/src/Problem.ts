@@ -6,8 +6,10 @@ export const Slug = Schema.String.pipe(
 )
 export type Slug = typeof Slug.Type
 
+const ProblemId = Schema.String.pipe(Schema.brand("ProblemId"))
+
 const Reference = {
-  id: Schema.String,
+  id: ProblemId,
   title: Schema.String,
   slug: Slug
 }
